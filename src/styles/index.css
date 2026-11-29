@@ -246,3 +246,50 @@
     text-wrap: balance;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  Phones & tablets: no animation, no live blur                       */
+/*  Matches NO_MOTION in src/lib/motionPrefs.js. Backdrop blur and     */
+/*  animated properties are the usual causes of mobile flicker, so     */
+/*  glass becomes solid and every transition/animation is switched off.*/
+/* ------------------------------------------------------------------ */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .glass,
+  .glass-dark,
+  .glass-blue,
+  .glass-gold,
+  .glass-float,
+  [class*='backdrop-blur'] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .glass-float {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .glass-dark {
+    background: rgba(7, 26, 61, 0.86);
+  }
+  .glass-blue {
+    background: #e8f4fd;
+  }
+  .glass-gold {
+    background: #fbf3dc;
+  }
+  /* Floating navbar: solid white so it never shimmers over scrolling content */
+  header .glass {
+    background: rgba(255, 255, 255, 0.97) !important;
+  }
+}

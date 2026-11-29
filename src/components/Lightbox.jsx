@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import GlassModal from './GlassModal'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 const ZOOMS = [1, 1.75, 2.75]
 
@@ -107,12 +108,12 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
 
           {/* Stage */}
           <div className={`pointer-events-auto relative min-h-0 flex-1 ${zoomed ? 'overflow-auto' : 'overflow-hidden'}`}>
-            <AnimatePresence initial={false} custom={dir} mode="popLayout">
+            <AnimatePresence initial={NO_MOTION ? false : (false)} custom={dir} mode="popLayout">
               <motion.div
                 key={item.src}
                 custom={dir}
                 className={zoomed ? 'p-4' : 'flex h-full items-center justify-center px-3 sm:px-20'}
-                initial={{ opacity: 0, x: dir * 60 }}
+                initial={NO_MOTION ? false : ({ opacity: 0, x: dir * 60 })}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: dir * -60 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}

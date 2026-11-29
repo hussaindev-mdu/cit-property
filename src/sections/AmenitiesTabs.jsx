@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import AmenityCard from '../components/AmenityCard'
 import { Stagger } from '../components/Reveal'
 import { amenityCategories } from '../data/amenities'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 /** Category tabs + grouped amenity cards. */
 export default function AmenitiesTabs() {
@@ -39,7 +40,7 @@ export default function AmenitiesTabs() {
           id={`panel-${cat.id}`}
           role="tabpanel"
           aria-labelledby={`tab-${cat.id}`}
-          initial={{ opacity: 0, y: 12 }}
+          initial={NO_MOTION ? false : ({ opacity: 0, y: 12 })}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}

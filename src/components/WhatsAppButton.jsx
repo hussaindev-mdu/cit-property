@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { whatsappLink } from '../data/siteConfig'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 function WhatsAppGlyph({ className }) {
   return (
@@ -34,7 +35,7 @@ export default function WhatsAppButton() {
         {/* A few soft pulses on arrival, then still */}
         <motion.span
           className="absolute inset-0 rounded-full bg-[#25D366]"
-          initial={{ scale: 1, opacity: 0.5 }}
+          initial={NO_MOTION ? false : ({ scale: 1, opacity: 0.5 })}
           animate={{ scale: 1.6, opacity: 0 }}
           transition={{ duration: 1.8, repeat: 3, delay: 1.6, ease: 'easeOut' }}
           aria-hidden="true"

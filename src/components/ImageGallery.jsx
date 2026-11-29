@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Expand } from 'lucide-react'
 import Lightbox from './Lightbox'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 /**
  * Responsive masonry gallery with optional category filter and lightbox.
@@ -44,7 +45,7 @@ export default function ImageGallery({ items, filters = true }) {
               layout
               key={item.src}
               className="break-inside-avoid"
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, scale: 0.96 })}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

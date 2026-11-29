@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ScrollToTop from '../components/ScrollToTop'
 import WhatsAppButton from '../components/WhatsAppButton'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
@@ -26,7 +27,7 @@ export default function MainLayout() {
         tabIndex={-1}
         key={pathname}
         className="outline-none"
-        initial={{ opacity: 0 }}
+        initial={NO_MOTION ? false : ({ opacity: 0 })}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >

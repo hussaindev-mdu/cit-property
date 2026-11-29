@@ -6,6 +6,7 @@ import Logo from './Logo'
 import Button from './Button'
 import BrochureButton from './BrochureButton'
 import { navLinks, siteConfig, telLink } from '../data/siteConfig'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 /** Floating Liquid Glass navbar with an animated mobile panel. */
 export default function Navbar() {
@@ -41,13 +42,13 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 [transform:translateZ(0)] sm:px-5 sm:pt-4">
       <motion.nav
         aria-label="Primary"
-        initial={{ y: -24, opacity: 0 }}
+        initial={NO_MOTION ? false : ({ y: -24, opacity: 0 })}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
         className={`glass mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow] duration-500 sm:pl-5 ${
           scrolled
-            ? '!bg-white/80 shadow-[0_12px_40px_-12px_rgba(7,26,61,0.25),inset_0_1px_0_rgba(255,255,255,0.8)]'
-            : '!bg-white/55'
+            ? 'max-lg:!bg-white !bg-white/80 shadow-[0_12px_40px_-12px_rgba(7,26,61,0.25),inset_0_1px_0_rgba(255,255,255,0.8)]'
+            : 'max-lg:!bg-white !bg-white/55'
         }`}
       >
         <Logo />
@@ -98,7 +99,7 @@ export default function Navbar() {
           <>
             <motion.div
               className="fixed inset-0 z-40 bg-navy-deep/40 backdrop-blur-sm lg:hidden"
-              initial={{ opacity: 0 }}
+              initial={NO_MOTION ? false : ({ opacity: 0 })}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
@@ -110,7 +111,7 @@ export default function Navbar() {
               aria-modal="true"
               aria-label="Menu"
               className="glass fixed inset-x-3 top-3 z-50 rounded-[32px] !bg-white/85 p-5 lg:hidden"
-              initial={{ opacity: 0, y: -16, scale: 0.97 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: -16, scale: 0.97 })}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -129,7 +130,7 @@ export default function Navbar() {
               </div>
               <motion.ul
                 className="mt-6 space-y-1"
-                initial="hidden"
+                initial={NO_MOTION ? false : 'hidden'}
                 animate="show"
                 variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.08 } } }}
               >

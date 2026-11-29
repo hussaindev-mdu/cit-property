@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 /**
  * Accessible modal shell: portal, scroll lock, Escape to close,
@@ -61,7 +62,7 @@ export default function GlassModal({ open, onClose, label, className = '', child
           tabIndex={-1}
           onKeyDown={handleKey}
           className={`fixed inset-0 z-[100] outline-none ${className}`}
-          initial={{ opacity: 0 }}
+          initial={NO_MOTION ? false : ({ opacity: 0 })}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}

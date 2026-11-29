@@ -6,6 +6,7 @@ import Button from './Button'
 import { siteConfig } from '../data/siteConfig'
 import { isValidEmail, isValidPhone, sendLead } from '../lib/leads'
 import cover from '../assets/projects/neerora/brochure-cover.webp'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 const STORAGE_KEY = 'cit-brochure-unlocked'
 const empty = { name: '', phone: '', email: '', consent: true }
@@ -105,7 +106,7 @@ export default function BrochureModal({ open, onClose }) {
       <div className="pointer-events-none relative flex h-full items-end justify-center p-0 sm:items-center sm:p-6">
         <motion.div
           className="glass-float pointer-events-auto relative grid max-h-[94svh] w-full max-w-3xl overflow-y-auto rounded-t-[32px] !bg-white/90 sm:rounded-[32px] md:grid-cols-5"
-          initial={{ y: 40, opacity: 0, scale: 0.98 }}
+          initial={NO_MOTION ? false : ({ y: 40, opacity: 0, scale: 0.98 })}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 30, opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -134,7 +135,7 @@ export default function BrochureModal({ open, onClose }) {
           <div className="p-6 sm:p-8 md:col-span-3">
             <AnimatePresence mode="wait">
               {status === 'done' ? (
-                <motion.div key="done" role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="py-6 text-center sm:py-10">
+                <motion.div key="done" role="status" initial={NO_MOTION ? false : ({ opacity: 0, y: 10 })} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="py-6 text-center sm:py-10">
                   <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-50 text-emerald-600">
                     <CircleCheck className="size-8" aria-hidden="true" />
                   </span>
@@ -152,7 +153,7 @@ export default function BrochureModal({ open, onClose }) {
                   </div>
                 </motion.div>
               ) : (
-                <motion.form key="form" noValidate onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <motion.form key="form" noValidate onSubmit={onSubmit} initial={NO_MOTION ? false : ({ opacity: 0 })} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   <p className="eyebrow text-royal">Neerora Township</p>
                   <h2 className="mt-3 pr-10 font-serif text-3xl leading-tight text-navy sm:text-[2.1rem]">Download the Brochure</h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate">

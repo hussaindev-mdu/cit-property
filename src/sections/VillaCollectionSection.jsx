@@ -7,6 +7,7 @@ import Reveal, { RevealImage } from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import { images, neerora } from '../data/projects'
 import { blurIn, blurOut } from '../lib/motionPrefs'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 export default function VillaCollectionSection() {
   const { villas } = neerora
@@ -65,7 +66,7 @@ export default function VillaCollectionSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={villa.id}
-              initial={{ opacity: 0, y: 16, ...blurIn(6) }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 16, ...blurIn(6) })}
               animate={{ opacity: 1, y: 0, ...blurOut }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

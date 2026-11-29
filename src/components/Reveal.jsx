@@ -1,10 +1,18 @@
 import { motion } from 'framer-motion'
-import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
+import { NO_MOTION, blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 
 export const ease = [0.22, 1, 0.36, 1]
 
 /** Scroll-triggered reveal: gentle rise (+ blur-to-clear on desktop). */
 export default function Reveal({ as = 'div', delay = 0, y = 24, blur = true, className, children, ...rest }) {
+  if (NO_MOTION) {
+    const Tag = as
+    return (
+      <Tag className={className} {...rest}>
+        {children}
+      </Tag>
+    )
+  }
   const M = motion[as] || motion.div
   const dy = richMotion ? y : Math.min(y, 14)
   return (
@@ -23,6 +31,14 @@ export default function Reveal({ as = 'div', delay = 0, y = 24, blur = true, cla
 
 /** Parent for staggered children; pair with <StaggerItem>. */
 export function Stagger({ as = 'div', className, children, gap = 0.08, ...rest }) {
+  if (NO_MOTION) {
+    const Tag = as
+    return (
+      <Tag className={className} {...rest}>
+        {children}
+      </Tag>
+    )
+  }
   const M = motion[as] || motion.div
   return (
     <M
@@ -44,6 +60,14 @@ export const staggerItem = {
 }
 
 export function StaggerItem({ as = 'div', className, children, ...rest }) {
+  if (NO_MOTION) {
+    const Tag = as
+    return (
+      <Tag className={className} {...rest}>
+        {children}
+      </Tag>
+    )
+  }
   const M = motion[as] || motion.div
   return (
     <M className={className} variants={staggerItem} {...rest}>
@@ -68,18 +92,8 @@ export function RevealImage({ src, alt, className = '', imgClassName = '', width
       className={`h-full w-full object-cover ${imgClassName}`}
     />
   )
-  if (!richMotion) {
-    return (
-      <motion.div
-        className={`overflow-hidden ${className}`}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-        transition={{ duration: 0.6, ease }}
-      >
-        {img}
-      </motion.div>
-    )
+  if (NO_MOTION) {
+    return <div className={`overflow-hidden ${className}`}>{img}</div>
   }
   return (
     <motion.div

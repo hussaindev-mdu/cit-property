@@ -8,6 +8,7 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import { images } from '../data/projects'
 import { enquiryOptions, siteConfig, telLink, whatsappLink } from '../data/siteConfig'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 const empty = { name: '', phone: '', email: '', interest: '', message: '', company: '' }
 
@@ -79,7 +80,7 @@ function Field({ id, label, error, required, children, hint }) {
           <motion.p
             id={`${id}-error`}
             className="mt-1.5 flex items-center gap-1.5 text-sm text-red-600"
-            initial={{ opacity: 0, y: -4 }}
+            initial={NO_MOTION ? false : ({ opacity: 0, y: -4 })}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
           >
@@ -170,7 +171,7 @@ export default function Contact() {
                   key="success"
                   role="status"
                   className="mt-10 rounded-[28px] bg-white p-8 text-center sm:p-12"
-                  initial={{ opacity: 0, scale: 0.97 }}
+                  initial={NO_MOTION ? false : ({ opacity: 0, scale: 0.97 })}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                 >
@@ -184,7 +185,7 @@ export default function Contact() {
                   </Button>
                 </motion.div>
               ) : (
-                <motion.form key="form" noValidate onSubmit={onSubmit} className="mt-8 grid gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <motion.form key="form" noValidate onSubmit={onSubmit} className="mt-8 grid gap-5" initial={NO_MOTION ? false : ({ opacity: 0 })} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="name" label="Full Name" error={errors.name} required>
                       <input id="name" name="name" autoComplete="name" value={values.name} onChange={set('name')} className={inputCls(errors.name)} placeholder="Your full name" {...aria('name')} />
@@ -224,7 +225,7 @@ export default function Contact() {
                       <motion.div
                         role="alert"
                         className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-                        initial={{ opacity: 0, y: -6 }}
+                        initial={NO_MOTION ? false : ({ opacity: 0, y: -6 })}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                       >

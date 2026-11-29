@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ease } from './Reveal'
 import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 /**
  * Inner-page hero: full-bleed image, navy gradient, serif headline.
@@ -17,7 +18,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
         fetchPriority="high"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
         style={{ objectPosition: position }}
-        initial={richMotion ? { scale: 1.08, opacity: 0 } : { opacity: 0 }}
+        initial={NO_MOTION ? false : (richMotion ? { scale: 1.08, opacity: 0 } : { opacity: 0 })}
         animate={richMotion ? { scale: 1, opacity: 1 } : { opacity: 1 }}
         transition={{ duration: richMotion ? 2.2 : 0.8, ease }}
       />
@@ -29,7 +30,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
           {eyebrow && (
             <motion.p
               className="eyebrow text-gold-light"
-              initial={{ opacity: 0, y: 12 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 12 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease, delay: 0.2 }}
             >
@@ -41,7 +42,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
               <motion.span
                 key={i}
                 className="block"
-                initial={{ opacity: 0, y: richMotion ? 28 : 16, ...blurIn(12) }}
+                initial={NO_MOTION ? false : ({ opacity: 0, y: richMotion ? 28 : 16, ...blurIn(12) })}
                 animate={{ opacity: 1, y: 0, ...blurOut }}
                 transition={{ duration: 1.1, ease, delay: 0.3 + i * 0.12 }}
               >
@@ -52,7 +53,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
           {subtitle && (
             <motion.p
               className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
-              initial={{ opacity: 0, y: 16 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease, delay: 0.55 }}
             >
@@ -62,7 +63,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
           {children && (
             <motion.div
               className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 16 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease, delay: 0.7 }}
             >
@@ -73,7 +74,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
         {aside && (
           <motion.div
             className="flex flex-wrap gap-3 lg:flex-col lg:items-end"
-            initial={{ opacity: 0, y: 20 }}
+            initial={NO_MOTION ? false : ({ opacity: 0, y: 20 })}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.85 }}
           >

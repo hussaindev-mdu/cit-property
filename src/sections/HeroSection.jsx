@@ -8,9 +8,10 @@ import { ease } from '../components/Reveal'
 import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 import { images, neerora } from '../data/projects'
 import heroImage from '../assets/home/hero-villa-pool.webp'
+import { NO_MOTION } from '../lib/motionPrefs'
 
 const lineAnim = (i) => ({
-  initial: { opacity: 0, y: richMotion ? 36 : 18, ...blurIn(14) },
+  initial: NO_MOTION ? false : { opacity: 0, y: richMotion ? 36 : 18, ...blurIn(14) },
   animate: { opacity: 1, y: 0, ...blurOut },
   transition: { duration: 1.2, ease, delay: 0.35 + i * 0.14 },
 })
@@ -28,7 +29,7 @@ export default function HeroSection() {
           alt="Contemporary villa with glass facades and an infinity pool at sunset, Neerora Township"
           fetchPriority="high"
           className={`${richMotion ? 'h-[110%]' : 'h-full'} w-full object-cover object-[55%_45%]`}
-          initial={richMotion ? { scale: 1.12, opacity: 0 } : { opacity: 0 }}
+          initial={NO_MOTION ? false : (richMotion ? { scale: 1.12, opacity: 0 } : { opacity: 0 })}
           animate={richMotion ? { scale: 1, opacity: 1 } : { opacity: 1 }}
           transition={{ duration: richMotion ? 2.6 : 0.8, ease }}
         />
@@ -43,7 +44,7 @@ export default function HeroSection() {
           <div className="lg:col-span-8">
             <motion.p
               className="eyebrow text-gold-light"
-              initial={{ opacity: 0, y: 12 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 12 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease, delay: 0.2 }}
             >
@@ -60,7 +61,7 @@ export default function HeroSection() {
             </h1>
             <motion.p
               className="mt-7 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
-              initial={{ opacity: 0, y: 16 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease, delay: 0.7 }}
             >
@@ -68,7 +69,7 @@ export default function HeroSection() {
             </motion.p>
             <motion.div
               className="mt-9 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 16 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease, delay: 0.85 }}
             >
@@ -88,7 +89,7 @@ export default function HeroSection() {
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
             <motion.div
               className="glass-float flex items-center gap-4 rounded-3xl py-3.5 pl-3.5 pr-6"
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 24, scale: 0.96 })}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1, ease, delay: 1.05 }}
             >
@@ -102,7 +103,7 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              initial={NO_MOTION ? false : ({ opacity: 0, y: 24, scale: 0.96 })}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1, ease, delay: 1.2 }}
             >
@@ -126,7 +127,7 @@ export default function HeroSection() {
 
         <motion.div
           className="mt-12 hidden items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/50 lg:flex"
-          initial={{ opacity: 0 }}
+          initial={NO_MOTION ? false : ({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6, duration: 1 }}
           aria-hidden="true"
