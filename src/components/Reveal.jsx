@@ -1,17 +1,19 @@
 import { motion } from 'framer-motion'
+import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 
 export const ease = [0.22, 1, 0.36, 1]
 
-/** Scroll-triggered reveal: gentle rise + blur-to-clear. */
+/** Scroll-triggered reveal: gentle rise (+ blur-to-clear on desktop). */
 export default function Reveal({ as = 'div', delay = 0, y = 24, blur = true, className, children, ...rest }) {
   const M = motion[as] || motion.div
+  const dy = richMotion ? y : Math.min(y, 14)
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y, filter: blur ? 'blur(8px)' : 'blur(0px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ duration: 0.9, ease, delay }}
+      initial={{ opacity: 0, y: dy, ...(blur ? blurIn(8) : {}) }}
+      whileInView={{ opacity: 1, y: 0, ...(blur ? blurOut : {}) }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      transition={{ duration: richMotion ? 0.9 : 0.6, ease, delay: richMotion ? delay : Math.min(delay, 0.1) }}
       {...rest}
     >
       {children}
@@ -27,8 +29,8 @@ export function Stagger({ as = 'div', className, children, gap = 0.08, ...rest }
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
+      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+      variants={{ hidden: {}, show: { transition: { staggerChildren: richMotion ? gap : Math.min(gap, 0.05) } } }}
       {...rest}
     >
       {children}
@@ -37,8 +39,8 @@ export function Stagger({ as = 'div', className, children, gap = 0.08, ...rest }
 }
 
 export const staggerItem = {
-  hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.75, ease } },
+  hidden: { opacity: 0, y: richMotion ? 22 : 12, ...blurIn(6) },
+  show: { opacity: 1, y: 0, ...blurOut, transition: { duration: richMotion ? 0.75 : 0.5, ease } },
 }
 
 export function StaggerItem({ as = 'div', className, children, ...rest }) {
@@ -50,13 +52,40 @@ export function StaggerItem({ as = 'div', className, children, ...rest }) {
   )
 }
 
-/** Image that unveils with a soft scale + clip as it scrolls into view. */
+/**
+ * Image reveal. Desktop: clip-path unveil + slow scale.
+ * Mobile: a simple fade, which stays smooth while scrolling.
+ */
 export function RevealImage({ src, alt, className = '', imgClassName = '', width, height, eager = false }) {
+  const img = (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className={`h-full w-full object-cover ${imgClassName}`}
+    />
+  )
+  if (!richMotion) {
+    return (
+      <motion.div
+        className={`overflow-hidden ${className}`}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+        transition={{ duration: 0.6, ease }}
+      >
+        {img}
+      </motion.div>
+    )
+  }
   return (
     <motion.div
       className={`overflow-hidden ${className}`}
       initial={{ clipPath: 'inset(8% 8% 8% 8% round 28px)', opacity: 0.4 }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1, transitionEnd: { clipPath: 'none' } }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1.1, ease }}
     >

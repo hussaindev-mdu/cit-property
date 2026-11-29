@@ -17,8 +17,8 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-deep text-white">
       {/* Decorative light */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-royal/25 blur-[120px]" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-32 -right-20 h-72 w-72 rounded-full bg-gold/10 blur-[100px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-royal/25 max-lg:hidden blur-[120px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-32 -right-20 h-72 w-72 rounded-full bg-gold/10 max-lg:hidden blur-[100px]" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" aria-hidden="true" />
 
       <div className="container-x relative pb-10 pt-16 lg:pt-20">

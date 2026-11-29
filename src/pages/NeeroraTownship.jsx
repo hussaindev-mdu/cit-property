@@ -212,7 +212,7 @@ export default function NeeroraTownship() {
       <section className="bg-white pb-20 lg:pb-28" aria-label="Project brochure">
         <div className="container-x">
           <Reveal className="relative grid overflow-hidden rounded-[36px] bg-navy-deep md:grid-cols-12">
-            <div className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-royal/35 blur-[100px]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-royal/35 max-lg:hidden blur-[100px]" aria-hidden="true" />
             <div className="relative p-8 sm:p-12 md:col-span-7 lg:p-16">
               <p className="eyebrow text-gold-light">Project Brochure</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight text-white sm:text-5xl">Take Neerora Township With You</h2>

@@ -38,7 +38,7 @@ export default function CommercialSection() {
   return (
     <section className="relative overflow-hidden bg-navy-deep" aria-label="Commercial development">
       <Blueprint />
-      <div className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] rounded-full bg-royal/30 blur-[140px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-32 top-0 h-[480px] w-[480px] rounded-full bg-royal/30 max-lg:hidden blur-[140px]" aria-hidden="true" />
       <div className="container-x section-y relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">

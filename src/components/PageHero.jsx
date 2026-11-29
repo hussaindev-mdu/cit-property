@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ease } from './Reveal'
+import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 
 /**
  * Inner-page hero: full-bleed image, navy gradient, serif headline.
@@ -16,9 +17,9 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
         fetchPriority="high"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
         style={{ objectPosition: position }}
-        initial={{ scale: 1.08, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 2.2, ease }}
+        initial={richMotion ? { scale: 1.08, opacity: 0 } : { opacity: 0 }}
+        animate={richMotion ? { scale: 1, opacity: 1 } : { opacity: 1 }}
+        transition={{ duration: richMotion ? 2.2 : 0.8, ease }}
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy-deep/25" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/70 via-navy-deep/20 to-transparent" aria-hidden="true" />
@@ -40,8 +41,8 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
               <motion.span
                 key={i}
                 className="block"
-                initial={{ opacity: 0, y: 28, filter: 'blur(12px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: richMotion ? 28 : 16, ...blurIn(12) }}
+                animate={{ opacity: 1, y: 0, ...blurOut }}
                 transition={{ duration: 1.1, ease, delay: 0.3 + i * 0.12 }}
               >
                 {l}

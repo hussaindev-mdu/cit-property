@@ -5,36 +5,38 @@ import Button from '../components/Button'
 import BrochureButton from '../components/BrochureButton'
 import { LogoMark } from '../components/Logo'
 import { ease } from '../components/Reveal'
+import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 import { images, neerora } from '../data/projects'
 import heroImage from '../assets/home/hero-villa-pool.webp'
 
 const lineAnim = (i) => ({
-  initial: { opacity: 0, y: 36, filter: 'blur(14px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  initial: { opacity: 0, y: richMotion ? 36 : 18, ...blurIn(14) },
+  animate: { opacity: 1, y: 0, ...blurOut },
   transition: { duration: 1.2, ease, delay: 0.35 + i * 0.14 },
 })
 
 export default function HeroSection() {
   const { scrollY } = useScroll()
-  const imgY = useTransform(scrollY, [0, 800], [0, 120])
+  // Parallax only on desktop — scroll-linked transforms flicker on mobile.
+  const imgY = useTransform(scrollY, [0, 800], [0, richMotion ? 120 : 0])
 
   return (
     <section className="relative isolate flex min-h-[100svh] overflow-hidden bg-navy-deep" aria-label="Introduction">
-      <motion.div className="absolute inset-0 -z-10" style={{ y: imgY }}>
+      <motion.div className="absolute inset-0 -z-10" style={richMotion ? { y: imgY } : undefined}>
         <motion.img
           src={heroImage}
           alt="Contemporary villa with glass facades and an infinity pool at sunset, Neerora Township"
           fetchPriority="high"
-          className="h-[110%] w-full object-cover object-[55%_45%]"
-          initial={{ scale: 1.12, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.6, ease }}
+          className={`${richMotion ? 'h-[110%]' : 'h-full'} w-full object-cover object-[55%_45%]`}
+          initial={richMotion ? { scale: 1.12, opacity: 0 } : { opacity: 0 }}
+          animate={richMotion ? { scale: 1, opacity: 1 } : { opacity: 1 }}
+          transition={{ duration: richMotion ? 2.6 : 0.8, ease }}
         />
       </motion.div>
       {/* Cinematic grade */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-navy-deep/10" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/85 via-navy-deep/35 to-transparent" aria-hidden="true" />
-      <div className="absolute -left-40 top-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-royal/30 blur-[120px]" aria-hidden="true" />
+      <div className="absolute -left-40 top-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-royal/30 max-lg:hidden blur-[120px]" aria-hidden="true" />
 
       <div className="container-x flex w-full flex-col justify-end pb-10 pt-32 sm:pb-14 lg:pb-16">
         <div className="grid items-end gap-10 lg:grid-cols-12">

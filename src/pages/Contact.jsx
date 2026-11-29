@@ -258,7 +258,7 @@ export default function Contact() {
           {/* Details */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             <Reveal delay={0.1} className="relative overflow-hidden rounded-[36px] bg-navy p-8 text-white sm:p-10">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-royal/40 blur-[70px]" aria-hidden="true" />
+              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-royal/40 max-lg:hidden blur-[70px]" aria-hidden="true" />
               <h2 className="relative font-serif text-3xl">Talk to Us</h2>
               <p className="relative mt-2 text-white/65">We'd be glad to help with Neerora Township and our residential and commercial developments.</p>
               <ul className="relative mt-8 space-y-4">

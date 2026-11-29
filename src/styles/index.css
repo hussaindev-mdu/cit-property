@@ -81,6 +81,18 @@
     backdrop-filter: blur(24px) saturate(180%);
   }
 
+  /* Phones & tablets: lighter glass keeps scrolling smooth and flicker-free */
+  @media (max-width: 1023px) {
+    .glass,
+    .glass-dark,
+    .glass-blue,
+    .glass-gold,
+    .glass-float {
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
+    }
+  }
+
   /* Specular sheen: a soft diagonal highlight across the top edge */
   .glass::before,
   .glass-dark::before,
@@ -207,7 +219,7 @@
     content: '';
     position: absolute;
     border-radius: 9999px;
-    filter: blur(80px);
+    /* Radial gradients are already soft; no filter needed (filters repaint on scroll). */
     pointer-events: none;
     z-index: 0;
   }

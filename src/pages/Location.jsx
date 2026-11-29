@@ -115,7 +115,7 @@ export default function Location() {
 
       {/* Why Guduvancherry */}
       <section className="relative overflow-hidden bg-navy-deep" aria-label="Why Guduvancherry">
-        <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-royal/30 blur-[140px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-royal/30 max-lg:hidden blur-[140px]" aria-hidden="true" />
         <div className="container-x section-y relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading tone="light" eyebrow="Why Guduvancherry?" title="A Growing Destination" description={whyGuduvancherry.intro} />

@@ -73,7 +73,7 @@ export default function About() {
             { icon: Target, label: 'Our Mission', text: 'To develop quality residential and commercial properties through thoughtful planning, modern design and a customer-focused approach.' },
           ].map(({ icon: I, label, text, dark }, i) => (
             <Reveal key={label} delay={i * 0.12} className={`relative overflow-hidden rounded-[32px] p-8 sm:p-12 ${dark ? 'bg-navy text-white' : 'glass'}`}>
-              {dark && <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-royal/40 blur-[80px]" aria-hidden="true" />}
+              {dark && <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-royal/40 max-lg:hidden blur-[80px]" aria-hidden="true" />}
               <span className={`relative grid size-12 place-items-center rounded-2xl ${dark ? 'bg-white/10 text-gold-light' : 'bg-navy text-gold-light'}`}>
                 <I className="size-5" aria-hidden="true" />
               </span>

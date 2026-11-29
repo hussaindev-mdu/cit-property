@@ -13,8 +13,8 @@ export default function CtaSection({
   return (
     <section className="bg-white px-3 py-3 sm:px-5 sm:py-5" aria-label="Get in touch">
       <div className="relative isolate overflow-hidden rounded-[36px] bg-navy px-6 py-20 sm:px-12 lg:py-28">
-        <div className="absolute -left-24 -top-24 -z-10 h-96 w-96 rounded-full bg-sky/25 blur-[120px]" aria-hidden="true" />
-        <div className="absolute -bottom-32 right-0 -z-10 h-96 w-[34rem] rounded-full bg-royal/40 blur-[120px]" aria-hidden="true" />
+        <div className="absolute -left-24 -top-24 -z-10 h-96 w-96 rounded-full bg-sky/25 max-lg:hidden blur-[120px]" aria-hidden="true" />
+        <div className="absolute -bottom-32 right-0 -z-10 h-96 w-[34rem] rounded-full bg-royal/40 max-lg:hidden blur-[120px]" aria-hidden="true" />
         <div className="absolute right-10 top-10 -z-10 hidden size-56 rotate-12 rounded-[48px] glass-dark opacity-60 lg:block" aria-hidden="true" />
         <div className="absolute bottom-12 left-12 -z-10 hidden size-32 -rotate-6 rounded-[32px] glass-dark opacity-50 lg:block" aria-hidden="true" />
 
