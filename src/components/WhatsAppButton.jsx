@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { whatsappLink } from '../data/siteConfig'
+import { siteConfig, whatsappLink } from '../data/siteConfig'
 import { NO_MOTION } from '../lib/motionPrefs'
 
 function WhatsAppGlyph({ className }) {
@@ -24,7 +24,7 @@ const cls =
  * links to the Contact page so the button is never a dead end.
  */
 export default function WhatsAppButton() {
-  const href = whatsappLink('Hello CIT Property Developer, I would like to know more about Neerora Township.')
+  const href = whatsappLink(siteConfig.contact.whatsappMessage)
 
   const inner = (
     <>

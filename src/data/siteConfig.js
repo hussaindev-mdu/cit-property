@@ -21,7 +21,9 @@ export const siteConfig = {
     // Display format, e.g. '+91 98765 43210'
     phone: '',
     // Digits only with country code, e.g. '919876543210'
-    whatsapp: '',
+    whatsapp: '916384500501',
+    // Pre-filled message for the floating WhatsApp button
+    whatsappMessage: 'Hi, I am interested in this villa, could you please share more details?',
     email: '',
     // Multi-line office address — one array item per line
     address: [],
