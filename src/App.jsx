@@ -1,0 +1,45 @@
+import { lazy, Suspense } from 'react'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
+import MainLayout from './layouts/MainLayout'
+import { BrochureProvider } from './context/BrochureContext'
+import Home from './pages/Home'
+
+// Inner pages load on demand to keep the first paint fast on mobile networks.
+const About = lazy(() => import('./pages/About'))
+const Projects = lazy(() => import('./pages/Projects'))
+const NeeroraTownship = lazy(() => import('./pages/NeeroraTownship'))
+const Amenities = lazy(() => import('./pages/Amenities'))
+const Location = lazy(() => import('./pages/Location'))
+const Contact = lazy(() => import('./pages/Contact'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function PageFallback() {
+  return <div className="min-h-[100svh] bg-navy-deep" aria-busy="true" aria-label="Loading page" />
+}
+
+const page = (el) => <Suspense fallback={<PageFallback />}>{el}</Suspense>
+
+// HashRouter keeps deep links working on GitHub Pages without server rewrites.
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <BrochureProvider>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="about" element={page(<About />)} />
+            <Route path="projects" element={page(<Projects />)} />
+            <Route path="projects/neerora-township" element={page(<NeeroraTownship />)} />
+            <Route path="amenities" element={page(<Amenities />)} />
+            <Route path="location" element={page(<Location />)} />
+            <Route path="contact" element={page(<Contact />)} />
+            <Route path="*" element={page(<NotFound />)} />
+          </Route>
+        </Routes>
+        </BrochureProvider>
+      </HashRouter>
+    </MotionConfig>
+  )
+}
