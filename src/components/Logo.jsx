@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/brand/cit-logo.webp'
 import mark from '../assets/brand/cit-mark.webp'
+import neerora from '../assets/brand/neerora-logo.webp'
+import neeroraWhite from '../assets/brand/neerora-logo-white.webp'
 
 /** Full CIT logo (gold mark + maroon wordmark). Use on light surfaces. */
 export function FullLogo({ className = '' }) {
@@ -12,17 +14,33 @@ export function LogoMark({ className = '', alt = '' }) {
   return <img src={mark} alt={alt} width="240" height="221" className={className} />
 }
 
-/** Compact lockup for the navbar: gold mark + typeset name. */
-export default function Logo({ tone = 'dark', onClick }) {
+/** Neerora Township wordmark from the project brochure. `tone="light"` for dark backgrounds. */
+export function NeeroraLogo({ className = '', tone = 'dark' }) {
   return (
-    <Link to="/" onClick={onClick} className="flex items-center gap-2.5 rounded-xl" aria-label="CIT Property Developer — home">
-      <LogoMark className="h-9 w-auto sm:h-10" />
-      <span className="leading-none">
-        <span className={`block text-[1.15rem] font-extrabold tracking-[0.06em] ${tone === 'light' ? 'text-white' : 'text-navy'}`}>CIT</span>
-        <span className={`mt-1 block text-[0.6rem] font-bold uppercase tracking-[0.2em] ${tone === 'light' ? 'text-white/75' : 'text-navy/70'}`}>
-          Property Developer
-        </span>
-      </span>
+    <img
+      src={tone === 'light' ? neeroraWhite : neerora}
+      alt="Neerora Township — A Premium Villa Community, Guduvancherry"
+      width="1200"
+      height="312"
+      className={className}
+    />
+  )
+}
+
+/** Navbar CIT logo — links home. */
+export default function Logo({ onClick, className = 'h-12 sm:h-14 lg:h-16 xl:h-[76px]' }) {
+  return (
+    <Link to="/" onClick={onClick} className="block shrink-0 rounded-xl" aria-label="CIT Property Developer — home">
+      <FullLogo className={`w-auto ${className}`} />
+    </Link>
+  )
+}
+
+/** Navbar Neerora Township logo — links to the project page. */
+export function NeeroraLink({ onClick, className = 'h-10 sm:h-14 lg:h-16 xl:h-[76px]' }) {
+  return (
+    <Link to="/projects/neerora-township" onClick={onClick} className="block shrink-0 rounded-xl" aria-label="Neerora Township — view project">
+      <NeeroraLogo className={`w-auto ${className}`} />
     </Link>
   )
 }

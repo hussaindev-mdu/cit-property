@@ -5,7 +5,8 @@ import { FullLogo } from '../components/Logo'
 import Reveal, { RevealImage, Stagger, StaggerItem } from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import CtaSection from '../sections/CtaSection'
-import { images } from '../data/projects'
+import SlideshowSection from '../sections/SlideshowSection'
+import { images, slideshows } from '../data/projects'
 
 const approach = [
   { title: 'Thoughtful planning', text: 'Layouts, circulation and community spaces considered from the very first sketch.' },
@@ -65,6 +66,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      <SlideshowSection eyebrow="Our Work" title="Spaces We Create" slides={slideshows.about} className="bg-white pt-0 lg:pt-0" />
 
       <section className="section-y bg-mist" aria-label="Vision and mission">
         <div className="container-x grid gap-4 md:grid-cols-2">

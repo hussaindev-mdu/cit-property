@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Home, MapPin } from 'lucide-react'
 import usePageMeta from '../hooks/usePageMeta'
@@ -14,9 +16,13 @@ import SectionHeading from '../components/SectionHeading'
 import VillaCollectionSection from '../sections/VillaCollectionSection'
 import SpecificationsSection from '../sections/SpecificationsSection'
 import CtaSection from '../sections/CtaSection'
-import { images, neerora } from '../data/projects'
+import SlideshowSection from '../sections/SlideshowSection'
+import AmenitiesTabs from '../sections/AmenitiesTabs'
+import ProjectLocationSection from '../sections/ProjectLocationSection'
+import { images, slideshows, neerora } from '../data/projects'
 import { amenityCount } from '../data/amenities'
 import { localities } from '../data/location'
+import { amenityCategories } from '../data/amenities'
 
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
@@ -27,6 +33,19 @@ export default function NeeroraTownship() {
       'Neerora Township by CIT Property Developer: a premium villa community at Guduvancherry with Classic Villa, Model IV and Premium Villa floor plans, amenities and specifications.',
     image: images.villaRowDay,
   })
+
+  // Deep links such as ?section=amenities jump to that part of the page
+  // (runs after the layout's scroll-to-top).
+  const [params] = useSearchParams()
+  const section = params.get('section')
+  useEffect(() => {
+    if (!section) return
+    const t = setTimeout(() => {
+      const el = document.getElementById(section)
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'auto' })
+    }, 80)
+    return () => clearTimeout(t)
+  }, [section])
 
   return (
     <>
@@ -55,6 +74,14 @@ export default function NeeroraTownship() {
         </BrochureButton>
       </PageHero>
 
+      <SlideshowSection
+        eyebrow="Project Gallery"
+        title="Neerora Township in Pictures"
+        description="Villa elevations, streetscapes and community spaces. Tap any image to view it full screen."
+        slides={slideshows.project}
+        className="bg-mist"
+      />
+
       {/* Introduction */}
       <section className="ambient section-y bg-white" aria-label="Introduction">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -75,10 +102,10 @@ export default function NeeroraTownship() {
           </div>
           <div className="relative lg:col-span-7">
             <RevealImage
-              src={images.villaRowFront}
+              src={images.villaRowHd}
               alt="Three Neerora Township villas with arched windows and wrought-iron balconies"
-              width={1311}
-              height={922}
+              width={2077}
+              height={1400}
               className="aspect-[4/3] rounded-[32px] shadow-[0_40px_90px_-40px_rgba(7,26,61,0.5)]"
             />
             <Reveal delay={0.3} className="absolute -bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-72">
@@ -92,6 +119,73 @@ export default function NeeroraTownship() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Project details at a glance */}
+      <section className="section-y bg-white pt-8 lg:pt-12" aria-label="Project details">
+        <div className="container-x">
+          <SectionHeading eyebrow="Project Details" title="Neerora Township at a Glance" />
+          <Reveal className="mt-10 overflow-hidden rounded-[32px] border border-navy/[0.07]">
+            <dl className="grid grid-cols-2 lg:grid-cols-4">
+              {[
+                ['Project', 'Neerora Township'],
+                ['Developer', 'CIT Property Developer'],
+                ['Location', 'Guduvancherry, Tamil Nadu'],
+                ['Project Type', 'Premium Villa Community'],
+              ].map(([k, v]) => (
+                <div key={k} className="border-b border-r border-navy/[0.07] bg-white p-4 sm:p-6">
+                  <dt className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">{k}</dt>
+                  <dd className="mt-2 text-sm font-semibold text-navy sm:text-base">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* Phones: one card per villa */}
+            <ul className="divide-y divide-navy/[0.07] bg-mist/60 sm:hidden">
+              {neerora.villas.map((v) => (
+                <li key={v.id} className="p-4">
+                  <p className="font-serif text-xl text-navy">{v.name}</p>
+                  <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+                    {v.details.map((d) => (
+                      <div key={d.label}>
+                        <dt className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-slate">{d.label === 'Buildup Area' ? 'Build Up Area' : d.label}</dt>
+                        <dd className="text-ink/85">{d.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto bg-mist/60 sm:block">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <caption className="sr-only">Villa types at Neerora Township, as listed in the brochure</caption>
+                <thead>
+                  <tr className="text-[0.68rem] uppercase tracking-[0.18em] text-slate">
+                    <th scope="col" className="px-6 py-4 font-bold">Villa</th>
+                    {neerora.villas[0].details.map((d) => (
+                      <th key={d.label} scope="col" className="px-6 py-4 font-bold">{d.label === 'Buildup Area' ? 'Build Up Area' : d.label}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-navy/[0.07]">
+                  {neerora.villas.map((v) => (
+                    <tr key={v.id} className="bg-white/70">
+                      <th scope="row" className="px-6 py-4 font-serif text-lg font-medium text-navy">{v.name}</th>
+                      {v.details.map((d) => (
+                        <td key={d.label} className="px-6 py-4 text-ink/85">{d.value}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-col gap-4 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-slate">
+                {amenityCount} amenities across {amenityCategories.length} categories · Club House · Specifications as per the brochure
+              </p>
+              <BrochureButton size="sm">Download Full Brochure</BrochureButton>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -150,7 +244,7 @@ export default function NeeroraTownship() {
               description="Spaces that bring neighbours together — anchored by The Neerora Township Club House, with outdoor, indoor and lifestyle amenities across the community."
             />
             <Reveal delay={0.2} className="mt-9 flex flex-wrap gap-3">
-              <Button to="/amenities" variant="gold" icon={ArrowRight}>
+              <Button onClick={() => scrollToId('amenities')} variant="gold" icon={ArrowDown}>
                 View All Amenities
               </Button>
             </Reveal>
@@ -161,6 +255,20 @@ export default function NeeroraTownship() {
               <figcaption className="px-3 pb-1.5 pt-3 font-serif text-lg italic text-white/85">The Neerora Township Club House</figcaption>
             </figure>
           </Reveal>
+        </div>
+      </section>
+
+      {/* Complete amenities list — brochure p.7 */}
+      <section id="amenities" className="ambient section-y scroll-mt-24 bg-mist" aria-label="Amenities">
+        <div className="container-x">
+          <SectionHeading
+            align="center"
+            eyebrow="Amenities"
+            title="Spaces That Bring Neighbours Together"
+            description="Outdoor, indoor and lifestyle facilities at Neerora Township."
+            className="mb-12"
+          />
+          <AmenitiesTabs />
         </div>
       </section>
 
@@ -181,32 +289,7 @@ export default function NeeroraTownship() {
 
       <SpecificationsSection />
 
-      {/* Location teaser */}
-      <section className="section-y bg-white" aria-label="Location">
-        <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Location" title="A Perfect Address for Happy Living" description="A connected neighbourhood with room to grow, strategically located at Guduvancherry." />
-            <Reveal delay={0.2} className="mt-8">
-              <Button to="/location" variant="secondary" icon={ArrowRight}>
-                Explore Location
-              </Button>
-            </Reveal>
-          </div>
-          <Stagger className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-            {localities.map((l) => (
-              <StaggerItem key={l.name} className="glass flex items-center gap-4 rounded-3xl p-5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-navy text-gold-light">
-                  <Icon name={l.icon} className="size-5" />
-                </span>
-                <div>
-                  <p className="font-serif text-2xl text-navy">{l.time}</p>
-                  <p className="text-sm leading-snug text-slate">{l.name}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
+      <ProjectLocationSection />
 
       {/* Brochure download */}
       <section className="bg-white pb-20 lg:pb-28" aria-label="Project brochure">

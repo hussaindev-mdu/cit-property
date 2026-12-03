@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react'
-import Logo from './Logo'
+import Logo, { NeeroraLink } from './Logo'
 import Button from './Button'
 import BrochureButton from './BrochureButton'
 import { navLinks, siteConfig, telLink } from '../data/siteConfig'
@@ -45,20 +45,22 @@ export default function Navbar() {
         initial={NO_MOTION ? false : ({ y: -24, opacity: 0 })}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-        className={`glass mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow] duration-500 sm:pl-5 ${
+        className={`glass mx-auto flex max-w-[1320px] items-center justify-between gap-3 rounded-[22px] px-3 py-1.5 transition-[background-color,box-shadow] duration-500 sm:px-5 lg:rounded-[28px] lg:py-2 ${
           scrolled
             ? 'max-lg:!bg-white !bg-white/80 shadow-[0_12px_40px_-12px_rgba(7,26,61,0.25),inset_0_1px_0_rgba(255,255,255,0.8)]'
             : 'max-lg:!bg-white !bg-white/55'
         }`}
       >
-        <Logo />
+        <Logo
+          className={`h-14 transition-[height] duration-300 sm:h-16 ${scrolled ? 'lg:h-16 xl:h-[72px]' : 'lg:h-[84px] xl:h-[100px]'}`}
+        />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {navLinks.map((l) => (
             <li key={l.to}>
               <NavLink
                 to={l.to}
-                className={`relative rounded-full px-4 py-2 text-[0.9rem] font-semibold transition-colors ${
+                className={`relative rounded-full px-3 py-2 text-[0.9rem] font-semibold transition-colors xl:px-4 ${
                   isActive(l.to) ? 'text-navy' : 'text-navy/65 hover:text-navy'
                 }`}
               >
@@ -75,12 +77,15 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex">
+        <div className="flex items-center gap-3 xl:gap-4">
+          <span className="hidden 2xl:inline-flex">
             <Button to="/contact" size="sm" icon={ArrowUpRight}>
               Enquire Now
             </Button>
           </span>
+          <NeeroraLink
+            className={`h-10 transition-[height] duration-300 sm:h-12 ${scrolled ? 'lg:h-11 xl:h-12' : 'lg:h-14 xl:h-[66px]'}`}
+          />
           <button
             type="button"
             onClick={() => setOpen(true)}

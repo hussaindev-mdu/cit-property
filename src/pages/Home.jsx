@@ -7,6 +7,8 @@ import ResidentialSection from '../sections/ResidentialSection'
 import CommercialSection from '../sections/CommercialSection'
 import LocationHighlightsSection from '../sections/LocationHighlightsSection'
 import CtaSection from '../sections/CtaSection'
+import SlideshowSection from '../sections/SlideshowSection'
+import { slideshows } from '../data/projects'
 
 export default function Home() {
   usePageMeta({
@@ -17,6 +19,12 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <SlideshowSection
+        eyebrow="Neerora Township"
+        title="A Glimpse of the Villas"
+        description="Elevations, streetscapes and community spaces at Guduvancherry."
+        slides={slideshows.home}
+      />
       <AboutSection />
       <FeaturedProjectSection />
       <WhyChooseUsSection />

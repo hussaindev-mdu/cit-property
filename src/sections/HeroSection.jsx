@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react'
 import Button from '../components/Button'
 import BrochureButton from '../components/BrochureButton'
-import { LogoMark } from '../components/Logo'
 import { ease } from '../components/Reveal'
 import { blurIn, blurOut, richMotion } from '../lib/motionPrefs'
 import { images, neerora } from '../data/projects'
@@ -17,18 +16,15 @@ const lineAnim = (i) => ({
 })
 
 export default function HeroSection() {
-  const { scrollY } = useScroll()
-  // Parallax only on desktop — scroll-linked transforms flicker on mobile.
-  const imgY = useTransform(scrollY, [0, 800], [0, richMotion ? 120 : 0])
 
   return (
     <section className="relative isolate flex min-h-[100svh] overflow-hidden bg-navy-deep" aria-label="Introduction">
-      <motion.div className="absolute inset-0 -z-10" style={richMotion ? { y: imgY } : undefined}>
+      <motion.div className="absolute inset-0 -z-10" >
         <motion.img
           src={heroImage}
           alt="Contemporary villa with glass facades and an infinity pool at sunset, Neerora Township"
           fetchPriority="high"
-          className={`${richMotion ? 'h-[110%]' : 'h-full'} w-full object-cover object-[55%_45%]`}
+          className={`h-full w-full object-cover object-[55%_45%]`}
           initial={NO_MOTION ? false : (richMotion ? { scale: 1.12, opacity: 0 } : { opacity: 0 })}
           animate={richMotion ? { scale: 1, opacity: 1 } : { opacity: 1 }}
           transition={{ duration: richMotion ? 2.6 : 0.8, ease }}
@@ -85,23 +81,8 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Floating glass cards */}
+          {/* Featured project link */}
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
-            <motion.div
-              className="glass-float flex items-center gap-4 rounded-3xl py-3.5 pl-3.5 pr-6"
-              initial={NO_MOTION ? false : ({ opacity: 0, y: 24, scale: 0.96 })}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, ease, delay: 1.05 }}
-            >
-              <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white shadow-[inset_0_0_0_1px_rgba(11,44,102,0.06)]">
-                <LogoMark className="h-9 w-auto" />
-              </span>
-              <span>
-                <span className="block text-[0.68rem] font-bold uppercase tracking-[0.2em] text-navy">CIT Property Developer</span>
-                <span className="mt-1 block text-sm font-medium text-slate">Residential | Commercial</span>
-              </span>
-            </motion.div>
-
             <motion.div
               initial={NO_MOTION ? false : ({ opacity: 0, y: 24, scale: 0.96 })}
               animate={{ opacity: 1, y: 0, scale: 1 }}

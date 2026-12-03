@@ -69,7 +69,7 @@ export default function Footer() {
                 </button>
               </li>
               <li>
-                <Link to="/amenities" className="text-sm text-white/80 transition hover:text-white">Amenities</Link>
+                <Link to="/projects/neerora-township?section=amenities" className="text-sm text-white/80 transition hover:text-white">Amenities</Link>
               </li>
               <li>
                 <Link to="/location" className="text-sm text-white/80 transition hover:text-white">Location Highlights</Link>

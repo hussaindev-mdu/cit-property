@@ -7,7 +7,8 @@ import ProjectCard from '../components/ProjectCard'
 import Reveal, { Stagger, StaggerItem } from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import CtaSection from '../sections/CtaSection'
-import { images, projects } from '../data/projects'
+import SlideshowSection from '../sections/SlideshowSection'
+import { images, slideshows, projects } from '../data/projects'
 
 export default function Projects() {
   usePageMeta({
@@ -25,6 +26,8 @@ export default function Projects() {
         image={images.streetscape}
         imageAlt="Streetscape of villa facades along a wide internal road"
       />
+
+      <SlideshowSection eyebrow="Neerora Township" title="Project Gallery" slides={slideshows.project} className="bg-mist" />
 
       <section className="ambient section-y bg-white" aria-label="Project list">
         <div className="container-x">

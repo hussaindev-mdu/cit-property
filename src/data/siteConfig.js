@@ -22,6 +22,8 @@ export const siteConfig = {
     phone: '',
     // Digits only with country code, e.g. '919876543210'
     whatsapp: '916384500501',
+    // How the WhatsApp number is shown on the page
+    whatsappDisplay: '+91 63845 00501',
     // Pre-filled message for the floating WhatsApp button
     whatsappMessage: 'Hi, I am interested in this villa, could you please share more details?',
     email: '',
@@ -82,7 +84,6 @@ export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Amenities', to: '/amenities' },
   { label: 'Location', to: '/location' },
   { label: 'Contact', to: '/contact' },
 ]

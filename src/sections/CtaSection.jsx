@@ -1,4 +1,5 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import Button from '../components/Button'
 import BrochureButton from '../components/BrochureButton'
 import { LogoMark } from '../components/Logo'
@@ -33,7 +34,7 @@ export default function CtaSection({
             </Button>
             <BrochureButton variant="outline-light" size="lg" />
             {wa && (
-              <Button href={wa} variant="outline-light" size="lg" iconLeft={MessageCircle}>
+              <Button href={wa} variant="outline-light" size="lg" iconLeft={WhatsAppIcon}>
                 WhatsApp
               </Button>
             )}

@@ -1,15 +1,38 @@
+import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ScrollToTop from '../components/ScrollToTop'
 import WhatsAppButton from '../components/WhatsAppButton'
+import IntroGate from '../components/IntroGate'
 import { NO_MOTION } from '../lib/motionPrefs'
+
+const INTRO_KEY = 'cit-entered'
+const introSeen = () => {
+  try {
+    return Boolean(sessionStorage.getItem(INTRO_KEY))
+  } catch {
+    return true
+  }
+}
 
 export default function MainLayout() {
   const { pathname } = useLocation()
+  // Opening logo screen: homepage only, once per browser session.
+  const [showIntro, setShowIntro] = useState(() => pathname === '/' && !introSeen())
+  const enter = () => {
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      /* storage unavailable */
+    }
+    setShowIntro(false)
+  }
+
   return (
     <>
+      <AnimatePresence>{showIntro && <IntroGate key="intro" onEnter={enter} />}</AnimatePresence>
       <a
         href="#main"
         onClick={(e) => {

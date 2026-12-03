@@ -16,6 +16,17 @@ import planClassic from '../assets/projects/neerora/floor-plans/classic-villa.we
 import planModelIV from '../assets/projects/neerora/floor-plans/model-iv.webp'
 import planPremium from '../assets/projects/neerora/floor-plans/premium-villa.webp'
 import keyplan from '../assets/projects/neerora/keyplan.webp'
+import villaRowHd from '../assets/projects/neerora/gallery/villa-row-hd.webp'
+import villaFamilyHd from '../assets/projects/neerora/gallery/villa-family-hd.webp'
+import villaColumnsHd from '../assets/projects/neerora/gallery/villa-columns-hd.webp'
+import villaModernHd from '../assets/projects/neerora/gallery/villa-modern-hd.webp'
+import heroVillaPool from '../assets/home/hero-villa-pool.webp'
+import slRow from '../assets/projects/neerora/slides/villa-row.webp'
+import slFamily from '../assets/projects/neerora/slides/villa-family.webp'
+import slColumns from '../assets/projects/neerora/slides/villa-columns.webp'
+import slModern from '../assets/projects/neerora/slides/villa-modern.webp'
+import slPool from '../assets/projects/neerora/slides/villa-pool.webp'
+import slClub from '../assets/projects/neerora/slides/club-house.webp'
 
 export const images = {
   villaRowFront,
@@ -29,15 +40,20 @@ export const images = {
   streetscape,
   clubHouse,
   keyplan,
+  villaRowHd,
+  villaFamilyHd,
+  villaColumnsHd,
+  villaModernHd,
 }
 
 const neeroraGallery = [
-  { src: villaRowFront, alt: 'Row of three Neerora Township villas with classical cream facades and arched windows', category: 'Elevations', w: 1311, h: 922 },
+  { src: villaRowHd, alt: 'Row of three Neerora Township villas with classical cream facades and arched windows', category: 'Elevations', w: 2077, h: 1400 },
   { src: elevationArched, alt: 'Villa elevation with arched windows, balconies and a carved double main door', category: 'Elevations', w: 512, h: 740 },
-  { src: elevationColumns, alt: 'Villa elevation with tall columns, warm lighting and wrought-iron balconies', category: 'Elevations', w: 432, h: 728 },
+  { src: villaColumnsHd, alt: 'Villa elevation with tall columns, warm lighting and wrought-iron balconies', category: 'Elevations', w: 770, h: 1400 },
+  { src: villaModernHd, alt: 'Contemporary villa with a glass-railed balcony, stone-clad feature wall and car porch', category: 'Elevations', w: 1211, h: 1400 },
   { src: villaFacadeTall, alt: 'Three-storey villa facade with a tall arched window and black ornamental doors', category: 'Elevations', w: 512, h: 768 },
   { src: villaRowClassic, alt: 'Front elevation of a villa block with symmetrical facades', category: 'Elevations', w: 1076, h: 717 },
-  { src: villaStreetFamily, alt: 'Family walking along a landscaped villa street in Neerora Township', category: 'Community', w: 512, h: 768 },
+  { src: villaFamilyHd, alt: 'Family walking along the driveway of a Neerora Township villa', category: 'Community', w: 903, h: 1400 },
   { src: communityLane, alt: 'Neighbourhood lane with villas, gardens and children playing', category: 'Community', w: 636, h: 800 },
   { src: streetscape, alt: 'Streetscape of continuous villa facades along a wide internal road', category: 'Community', w: 675, h: 373 },
   { src: clubHouse, alt: 'The Neerora Township Club House with a brick facade and planters', category: 'Community', w: 1260, h: 738 },
@@ -142,6 +158,25 @@ export const projects = [
     gallery: neeroraGallery,
   },
 ]
+
+/**
+ * Slideshows (Home, About, Projects, Neerora). 2:1 slide images for the frame,
+ * full-resolution originals (`full`) for the full-screen viewer.
+ */
+const slide = {
+  row: { src: slRow, full: villaRowHd, title: 'Classical Villa Row', alt: 'Row of Neerora Township villas with classical cream facades and arched windows', w: 1600, h: 800 },
+  family: { src: slFamily, full: villaFamilyHd, title: 'Welcome Home', alt: 'Family walking along the driveway of a Neerora Township villa', w: 1600, h: 800 },
+  columns: { src: slColumns, full: villaColumnsHd, title: 'Columned Elevation', alt: 'Villa elevation with tall columns, warm lighting and ornamental balconies', w: 1600, h: 800 },
+  modern: { src: slModern, full: villaModernHd, title: 'Contemporary Villa', alt: 'Contemporary villa with a glass-railed balcony, stone-clad feature wall and car porch', w: 1600, h: 800 },
+  pool: { src: slPool, full: heroVillaPool, title: 'Contemporary Living', alt: 'Contemporary villa with glass facades and an infinity pool at sunset', w: 1142, h: 571 },
+  club: { src: slClub, full: clubHouse, title: 'The Neerora Township Club House', alt: 'The Neerora Township Club House', w: 1260, h: 630 },
+}
+
+export const slideshows = {
+  home: [slide.row, slide.family, slide.columns, slide.pool, slide.modern, slide.club],
+  about: [slide.columns, slide.row, slide.modern, slide.club, slide.family, slide.pool],
+  project: [slide.row, slide.modern, slide.family, slide.club, slide.columns, slide.pool],
+}
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)
 export const neerora = projects[0]

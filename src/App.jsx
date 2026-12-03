@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { HashRouter, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import MainLayout from './layouts/MainLayout'
 import { BrochureProvider } from './context/BrochureContext'
@@ -9,7 +9,6 @@ import Home from './pages/Home'
 const About = lazy(() => import('./pages/About'))
 const Projects = lazy(() => import('./pages/Projects'))
 const NeeroraTownship = lazy(() => import('./pages/NeeroraTownship'))
-const Amenities = lazy(() => import('./pages/Amenities'))
 const Location = lazy(() => import('./pages/Location'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -32,7 +31,8 @@ export default function App() {
             <Route path="about" element={page(<About />)} />
             <Route path="projects" element={page(<Projects />)} />
             <Route path="projects/neerora-township" element={page(<NeeroraTownship />)} />
-            <Route path="amenities" element={page(<Amenities />)} />
+            {/* Amenities now live on the project page; keep old links working */}
+            <Route path="amenities" element={<Navigate to="/projects/neerora-township?section=amenities" replace />} />
             <Route path="location" element={page(<Location />)} />
             <Route path="contact" element={page(<Contact />)} />
             <Route path="*" element={page(<NotFound />)} />

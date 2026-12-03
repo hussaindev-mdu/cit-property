@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CircleAlert, CircleCheck, Clock, LoaderCircle, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { ArrowUpRight, CircleAlert, CircleCheck, Clock, Download, LoaderCircle, Mail, MapPin, Navigation, Phone, Send } from 'lucide-react'
 import usePageMeta from '../hooks/usePageMeta'
 import Button from '../components/Button'
-import PageHero from '../components/PageHero'
-import Reveal from '../components/Reveal'
-import { images } from '../data/projects'
+import { NeeroraLogo } from '../components/Logo'
+import WhatsAppIcon from '../components/WhatsAppIcon'
+import { useBrochure } from '../context/BrochureContext'
+import Reveal, { Stagger, StaggerItem, ease } from '../components/Reveal'
+import { images, neerora } from '../data/projects'
+import { localities } from '../data/location'
+import { amenityCount } from '../data/amenities'
 import { enquiryOptions, siteConfig, telLink, whatsappLink } from '../data/siteConfig'
 import { NO_MOTION } from '../lib/motionPrefs'
 
@@ -118,6 +122,16 @@ export default function Contact() {
   const { contact } = siteConfig
   const tel = telLink()
   const wa = whatsappLink('Hello CIT Property Developer, I would like to know more about your projects.')
+  const { openBrochure } = useBrochure()
+
+  // Quick-contact cards: phone & email appear automatically once configured.
+  const quick = [
+    wa && { key: 'wa', icon: WhatsAppIcon, tone: 'wa', label: 'WhatsApp', value: contact.whatsappDisplay, note: 'Chat with our team', href: wa },
+    tel && { key: 'tel', icon: Phone, label: 'Call Us', value: contact.phone, note: 'Speak to our team', href: tel },
+    contact.email && { key: 'mail', icon: Mail, label: 'Email', value: contact.email, note: 'Write to us', href: `mailto:${contact.email}` },
+    { key: 'bro', icon: Download, label: 'Project Brochure', value: 'Neerora Township', note: 'Download the PDF', onClick: openBrochure },
+    { key: 'map', icon: Navigation, label: 'Visit the Site', value: 'Guduvancherry, Tamil Nadu', note: 'Open in Google Maps', href: siteConfig.map.linkUrl },
+  ].filter(Boolean)
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }))
@@ -149,20 +163,114 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact Us"
-        title={["Let's Build Your", 'Future Together.']}
-        subtitle="Get in touch with CIT Property Developer to explore our residential and commercial developments."
-        image={images.elevationColumns}
-        imageAlt="Villa entrance with tall columns and warm evening lighting"
-        position="50% 35%"
-      />
+      {/* ── Header ───────────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-navy-deep pb-32 pt-36 sm:pb-36 lg:pb-44 lg:pt-44" aria-label="Contact CIT Property Developer">
+        <div
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: 'radial-gradient(55% 60% at 15% 20%, rgba(20,121,201,0.35), transparent 70%), radial-gradient(40% 50% at 95% 100%, rgba(217,163,33,0.14), transparent 70%)' }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" aria-hidden="true" />
 
-      <section className="ambient section-y bg-mist" aria-label="Enquiry form and contact details">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <motion.p className="eyebrow text-gold-light" initial={NO_MOTION ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
+              Contact Us
+            </motion.p>
+            <motion.h1
+              className="mt-5 font-serif text-[2.6rem] leading-[1.05] tracking-[-0.015em] text-white sm:text-6xl lg:text-[4.4rem]"
+              initial={NO_MOTION ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease, delay: 0.1 }}
+            >
+              Let&rsquo;s Build Your
+              <span className="block italic text-gold-light">Future Together.</span>
+            </motion.h1>
+            <motion.p
+              className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg"
+              initial={NO_MOTION ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease, delay: 0.25 }}
+            >
+              Get in touch with CIT Property Developer to explore our residential and commercial developments. Ask about villas, floor plans or a visit to Neerora Township.
+            </motion.p>
+            {wa && (
+              <motion.a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 py-2 pl-2 pr-5 text-white transition hover:bg-white/10"
+                initial={NO_MOTION ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease, delay: 0.4 }}
+              >
+                <span className="grid size-10 place-items-center rounded-full bg-[#25D366]">
+                  <WhatsAppIcon className="size-5" />
+                </span>
+                <span className="text-sm">
+                  <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/55">WhatsApp</span>
+                  <span className="font-semibold tracking-wide">{contact.whatsappDisplay}</span>
+                </span>
+              </motion.a>
+            )}
+          </div>
+
+          <motion.figure
+            className="relative mx-auto w-full max-w-md lg:col-span-5"
+            initial={NO_MOTION ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease, delay: 0.2 }}
+          >
+            <div className="overflow-hidden rounded-[32px] border border-white/10 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)]">
+              <img src={images.villaFamilyHd} alt="Family walking along the driveway of a Neerora Township villa" width="903" height="1400" className="aspect-[4/5] w-full object-cover object-[50%_60%]" />
+            </div>
+            <figcaption className="absolute -bottom-6 left-1/2 w-[86%] -translate-x-1/2 rounded-2xl bg-white px-5 py-4 shadow-[0_20px_50px_-20px_rgba(7,26,61,0.6)]">
+              <NeeroraLogo className="mx-auto h-auto w-full max-w-[240px]" />
+            </figcaption>
+          </motion.figure>
+        </div>
+      </section>
+
+      {/* ── Quick contact cards ─────────────────────────────── */}
+      <section className="relative z-10 -mt-20 sm:-mt-24" aria-label="Ways to reach us">
+        <div className="container-x">
+          <Stagger className={`grid gap-3 sm:grid-cols-2 ${quick.length >= 5 ? 'lg:grid-cols-5' : quick.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+            {quick.map(({ key, icon: I, label, value, note, href, onClick, tone }) => {
+              const inner = (
+                <>
+                  <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tone === 'wa' ? 'bg-[#25D366] text-white' : 'bg-navy text-gold-light'}`}>
+                    <I className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.66rem] font-bold uppercase tracking-[0.2em] text-gold">{label}</span>
+                    <span className="mt-1 block truncate font-semibold text-navy">{value}</span>
+                    <span className="mt-0.5 flex items-center gap-1 text-sm text-slate">
+                      {note} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                </>
+              )
+              const cls = 'group flex h-full w-full items-center gap-4 rounded-[24px] border border-navy/[0.06] bg-white p-5 text-left shadow-[0_24px_60px_-30px_rgba(7,26,61,0.45)] transition hover:-translate-y-0.5 hover:border-royal/30'
+              return (
+                <StaggerItem key={key}>
+                  {onClick ? (
+                    <button type="button" onClick={onClick} aria-haspopup="dialog" className={cls}>{inner}</button>
+                  ) : (
+                    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className={cls}>{inner}</a>
+                  )}
+                </StaggerItem>
+              )
+            })}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ── Form + project card ─────────────────────────────── */}
+      <section className="section-y bg-white" aria-label="Enquiry form">
         <div className="container-x grid gap-6 lg:grid-cols-12">
-          {/* Form */}
-          <Reveal className="glass rounded-[36px] p-6 sm:p-10 lg:col-span-7">
-            <h2 className="font-serif text-3xl text-navy sm:text-4xl">Send an Enquiry</h2>
+          <Reveal className="rounded-[36px] border border-navy/[0.07] bg-mist/60 p-6 sm:p-10 lg:col-span-7">
+            <p className="eyebrow text-royal">Enquiry</p>
+            <h2 className="mt-3 font-serif text-3xl text-navy sm:text-4xl">Send Us a Message</h2>
             <p className="mt-2 text-slate">Share a few details and our team will get back to you.</p>
 
             <AnimatePresence mode="wait">
@@ -256,67 +364,91 @@ export default function Contact() {
             </AnimatePresence>
           </Reveal>
 
-          {/* Details */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <Reveal delay={0.1} className="relative overflow-hidden rounded-[36px] bg-navy p-8 text-white sm:p-10">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-royal/40 max-lg:hidden blur-[70px]" aria-hidden="true" />
-              <h2 className="relative font-serif text-3xl">Talk to Us</h2>
-              <p className="relative mt-2 text-white/65">We'd be glad to help with Neerora Township and our residential and commercial developments.</p>
-              <ul className="relative mt-8 space-y-4">
-                {tel && (
-                  <li>
-                    <a href={tel} className="flex items-center gap-4 rounded-2xl p-1 hover:text-gold-light">
-                      <span className="glass-dark grid size-11 place-items-center rounded-2xl"><Phone className="size-5" aria-hidden="true" /></span>
-                      {contact.phone}
-                    </a>
-                  </li>
-                )}
-                {contact.email && (
-                  <li>
-                    <a href={`mailto:${contact.email}`} className="flex items-center gap-4 break-all rounded-2xl p-1 hover:text-gold-light">
-                      <span className="glass-dark grid size-11 shrink-0 place-items-center rounded-2xl"><Mail className="size-5" aria-hidden="true" /></span>
-                      {contact.email}
-                    </a>
-                  </li>
-                )}
-                {contact.address.length > 0 && (
-                  <li className="flex items-start gap-4 p-1">
-                    <span className="glass-dark grid size-11 shrink-0 place-items-center rounded-2xl"><MapPin className="size-5" aria-hidden="true" /></span>
-                    <address className="not-italic leading-relaxed text-white/85">{contact.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
-                  </li>
-                )}
-                {contact.hours && (
-                  <li className="flex items-center gap-4 p-1 text-white/85">
-                    <span className="glass-dark grid size-11 place-items-center rounded-2xl"><Clock className="size-5" aria-hidden="true" /></span>
-                    {contact.hours}
-                  </li>
-                )}
-                <li className="flex items-center gap-4 p-1 text-white/85">
-                  <span className="glass-dark grid size-11 shrink-0 place-items-center rounded-2xl"><MapPin className="size-5" aria-hidden="true" /></span>
-                  <span>
-                    <span className="block text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Featured Project</span>
-                    Neerora Township, Guduvancherry
-                  </span>
-                </li>
-              </ul>
-            </Reveal>
-
-            <Reveal delay={0.2} className="glass rounded-[32px] p-8">
-              <span className="grid size-12 place-items-center rounded-2xl bg-[#25D366] text-white">
-                <MessageCircle className="size-6" aria-hidden="true" />
-              </span>
-              <h2 className="mt-5 text-xl font-bold text-navy">Chat on WhatsApp</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate">Prefer messaging? Reach our team directly on WhatsApp for quick answers.</p>
-              <div className="mt-6">
-                {wa ? (
-                  <Button href={wa} iconLeft={MessageCircle} className="!bg-[#25D366] hover:!bg-[#1fb957]">
-                    Start WhatsApp Chat
+            <Reveal delay={0.1} className="overflow-hidden rounded-[36px] bg-navy text-white">
+              <div className="relative">
+                <img src={images.villaRowHd} alt="Neerora Township villas with classical facades" width="2077" height="1400" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/10 to-transparent" aria-hidden="true" />
+              </div>
+              <div className="-mt-10 p-7 pt-0 sm:p-8 sm:pt-0">
+                <p className="relative text-[0.66rem] font-bold uppercase tracking-[0.2em] text-gold-light">Featured Project</p>
+                <h3 className="relative mt-2 font-serif text-3xl">Neerora Township</h3>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-white/65">
+                  <MapPin className="size-4" aria-hidden="true" /> Guduvancherry · {neerora.category}
+                </p>
+                <dl className="mt-6 grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-white/5">
+                  {[
+                    ['Villas', neerora.villas.length],
+                    ['Amenities', amenityCount],
+                    ['BHK', '2 – 4'],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex flex-col-reverse p-4 text-center">
+                      <dt className="mt-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/55">{k}</dt>
+                      <dd className="font-serif text-2xl text-white">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button to={neerora.path} variant="gold" size="sm" icon={ArrowUpRight}>
+                    View Project
                   </Button>
-                ) : (
-                  <p className="rounded-2xl bg-white/70 px-4 py-3 text-sm text-slate">WhatsApp chat will be available soon.</p>
-                )}
+                  <Button onClick={openBrochure} variant="outline-light" size="sm" iconLeft={Download}>
+                    Brochure
+                  </Button>
+                </div>
               </div>
             </Reveal>
+
+            {(contact.address.length > 0 || contact.hours) && (
+              <Reveal delay={0.2} className="rounded-[28px] border border-navy/[0.07] bg-white p-7">
+                <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">Office</h3>
+                {contact.address.length > 0 && (
+                  <address className="mt-3 flex gap-3 not-italic leading-relaxed text-ink/85">
+                    <MapPin className="mt-1 size-4 shrink-0 text-royal" aria-hidden="true" />
+                    <span>{contact.address.map((l) => <span key={l} className="block">{l}</span>)}</span>
+                  </address>
+                )}
+                {contact.hours && (
+                  <p className="mt-3 flex items-center gap-3 text-ink/85">
+                    <Clock className="size-4 text-royal" aria-hidden="true" /> {contact.hours}
+                  </p>
+                )}
+              </Reveal>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Location ─────────────────────────────────────────── */}
+      <section className="bg-white px-3 pb-3 sm:px-5 sm:pb-5" aria-label="Location map">
+        <div className="relative overflow-hidden rounded-[36px] bg-mist">
+          <div className="h-[420px] sm:h-[520px]">
+            {siteConfig.map.embedUrl && (
+              <iframe
+                title="Map of Guduvancherry, Tamil Nadu"
+                src={siteConfig.map.embedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0"
+              />
+            )}
+          </div>
+          <div className="relative p-4 sm:absolute sm:right-8 sm:top-8 sm:w-[380px] sm:p-0">
+            <div className="rounded-[28px] bg-white p-6 shadow-[0_30px_70px_-30px_rgba(7,26,61,0.5)] sm:p-7">
+              <p className="text-[0.66rem] font-bold uppercase tracking-[0.2em] text-gold">Find Us</p>
+              <h2 className="mt-2 font-serif text-2xl text-navy">Neerora Township, Guduvancherry</h2>
+              <ul className="mt-4 divide-y divide-navy/[0.06] text-sm">
+                {localities.map((l) => (
+                  <li key={l.name} className="flex items-center justify-between gap-3 py-2.5">
+                    <span className="text-ink/80">{l.name}</span>
+                    <span className="shrink-0 font-semibold text-navy">{l.time}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button href={siteConfig.map.linkUrl} size="sm" className="mt-5 w-full" icon={ArrowUpRight}>
+                Open in Google Maps
+              </Button>
+            </div>
           </div>
         </div>
       </section>
