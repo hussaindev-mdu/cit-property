@@ -1,14 +1,14 @@
 import {
   BookOpen, Briefcase, BriefcaseBusiness, Building2, Bus, Clapperboard, Compass, Dumbbell,
   Flower2, Gamepad2, GraduationCap, Hammer, HeartHandshake, Hospital, House, Landmark, Layers,
-  Leaf, MapPin, Navigation, PartyPopper, Puzzle, Route, Ruler, School, ShieldCheck, Sparkles,
+  Leaf, MapPin, Navigation, PartyPopper, Puzzle, Route, Ruler, School, ShieldCheck, ShoppingBag, Sparkles,
   Sun, TramFront, Train, Trees, Users, Waves,
 } from 'lucide-react'
 
 const icons = {
   BookOpen, Briefcase, BriefcaseBusiness, Building2, Bus, Clapperboard, Compass, Dumbbell,
   Flower2, Gamepad2, GraduationCap, Hammer, HeartHandshake, Hospital, House, Landmark, Layers,
-  Leaf, MapPin, Navigation, PartyPopper, Puzzle, Route, Ruler, School, ShieldCheck, Sparkles,
+  Leaf, MapPin, Navigation, PartyPopper, Puzzle, Route, Ruler, School, ShieldCheck, ShoppingBag, Sparkles,
   Sun, TramFront, Train, Trees, Users, Waves,
 }
 

@@ -5,7 +5,7 @@ import { LogoMark } from '../components/Logo'
 import Reveal from '../components/Reveal'
 
 export default function NotFound() {
-  usePageMeta({ title: 'Page Not Found', description: 'The page you are looking for could not be found.' })
+  usePageMeta({ notFound: true })
   return (
     <section className="ambient relative grid min-h-[100svh] place-items-center bg-mist px-5 pb-16 pt-32">
       <Reveal className="glass max-w-lg rounded-[36px] p-10 text-center sm:p-14">

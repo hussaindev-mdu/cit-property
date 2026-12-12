@@ -94,12 +94,15 @@ export default function Footer() {
                   </a>
                 </li>
               )}
-              {contact.address.length > 0 && (
-                <li className="flex gap-2.5">
+              {contact.offices.map((o) => (
+                <li key={o.label} className="flex gap-2.5">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden="true" />
-                  <address className="not-italic leading-relaxed">{contact.address.join(', ')}</address>
+                  <span>
+                    <span className="block text-[0.66rem] font-bold uppercase tracking-[0.18em] text-white/45">{o.label}</span>
+                    <address className="not-italic leading-relaxed">{o.lines.join(', ')}</address>
+                  </span>
                 </li>
-              )}
+              ))}
               <li>
                 <Link to="/contact" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-gold-light">
                   Send an enquiry <ArrowUpRight className="size-4" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import {
-  AppWindow, Bug, Building, ChefHat, DoorClosed, DoorOpen, DraftingCompass, Footprints,
-  Grid2x2, Layers, Paintbrush, PaintRoller, Zap,
+  AppWindow, Bath, Bug, Building, ChefHat, DoorClosed, DoorOpen, DraftingCompass, Footprints,
+  Grid2x2, Layers, Paintbrush, PaintRoller, Wrench, Droplets, Zap,
 } from 'lucide-react'
 import { Stagger, StaggerItem } from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -14,7 +14,10 @@ const icons = {
   'main-door': DoorClosed,
   'other-doors': DoorOpen,
   windows: AppWindow,
+  plumbing: Wrench,
+  sanitary: Droplets,
   kitchen: ChefHat,
+  toilet: Bath,
   painting: Paintbrush,
   electrical: Zap,
   finishes: PaintRoller,

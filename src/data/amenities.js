@@ -1,115 +1,70 @@
 /**
- * Neerora Township amenities, as listed in the project brochure.
+ * Neerora Township amenities, exactly the 25 listed in the Final Brochure
+ * (page 7), grouped for the tabs on the project page.
  * `icon` is a lucide-react icon name resolved in components/Icon.jsx.
  */
 export const amenityCategories = [
   {
-    id: 'outdoor',
-    label: 'Outdoor',
-    title: 'Outdoor Amenities',
-    intro: 'Open-air spaces for gatherings, quiet moments and everyday wellbeing.',
+    id: 'lifestyle',
+    label: 'Lifestyle',
+    title: 'Lifestyle & Recreation',
+    intro: 'A club house, pools, parks and sports for every age.',
     groups: [
       {
-        title: 'Entertainment',
-        icon: 'PartyPopper',
-        items: [
-          'Arrival Plaza',
-          'Play Lawn',
-          'Tree Court',
-          'Senior Citizen Court',
-          'Quiet Nook',
-          'Party Lawn',
-          'Hangout Plaza',
-          'Water Feature With Bubblers',
-          'Leisure Sit-Out Corner',
-          'Gazebo',
-          'Pets Park',
-          'Birds Bath',
-        ],
-      },
-      {
-        title: 'Health & Wellness',
-        icon: 'Leaf',
-        items: [
-          'Reflexology Pathway',
-          'Meditation Lawn',
-          'Aroma Garden',
-          'Musical Garden',
-          'Nature Trail',
-          'Jogging / Walking Track',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'kids-community',
-    label: 'Kids & Community',
-    title: 'Kids & Community',
-    intro: 'Play, pool time, fitness and everyday facilities for the whole family.',
-    groups: [
-      {
-        title: 'Kids Entertainment',
-        icon: 'Puzzle',
-        items: [
-          "Children's Play Area",
-          'Cognitive Play Area',
-          'Hobby Pavilion',
-          'Sandpit',
-          'Rock Climbing Wall',
-          'Swing Plaza',
-          'Trampoline',
-          'Interactive Floor Games',
-        ],
-      },
-      {
-        title: 'Swimming Pool Amenities',
-        icon: 'Waves',
-        items: ['Swimming Pool', 'Kids Pool', 'Poolside Loungers', 'Shallow Seaters', 'Water Arch'],
-      },
-      {
-        title: 'Health & Fitness',
+        title: 'Club & Fitness',
         icon: 'Dumbbell',
-        items: ['Gym', 'Floor Workout', 'Crossfit Corner', 'Yoga / Aerobics'],
+        items: ['Club House', 'Multipurpose Hall', 'Gym', 'Indoor Games'],
       },
       {
-        title: 'Indoor Entertainment',
-        icon: 'Clapperboard',
-        items: ['Multipurpose Hall', 'Home Theatre'],
-      },
-      {
-        title: 'Facilities',
-        icon: 'ShieldCheck',
-        items: ['Dormitory for Maids / Drivers', 'Automated Car Number Plate Scanner', 'Car Charge Bay'],
+        title: 'Pools, Parks & Sports',
+        icon: 'Waves',
+        items: ['Swimming Pool', 'Kids Swimming Pool', "Children's Park Area", 'Elder Park Area', 'Sports Court', 'Walking & Jogging Track'],
       },
     ],
   },
   {
-    id: 'indoor-lifestyle',
-    label: 'Indoor & Lifestyle',
-    title: 'Indoor & Lifestyle',
-    intro: 'Recreation and everyday conveniences, close to home.',
+    id: 'conveniences',
+    label: 'Conveniences',
+    title: 'Everyday Conveniences',
+    intro: 'Shopping, health care and a temple inside the community.',
     groups: [
       {
-        title: 'Indoor Play Area',
-        icon: 'Gamepad2',
-        items: ['Board Games', 'Dart Wall', 'Mini Golf', 'Soccer Pool Table', 'Game Arcade', 'Video Games Room'],
+        title: 'Shopping & Services',
+        icon: 'ShoppingBag',
+        items: ['Super Market', 'Commercial Shops', 'ATM', 'Unisex Salon'],
       },
       {
-        title: 'Business Center Provisions',
-        icon: 'BriefcaseBusiness',
-        items: [
-          'Learning Center',
-          'Creche',
-          'Convenience Store',
-          'Laundry',
-          'Rooftop Party Lawn',
-          'Informal Seating',
-          'Rooftop Meditation Lawn',
-          'ATM / Bank',
-          'Super Market',
-          'Salon / SPA',
-          'Clinic / Medical Shop',
-        ],
+        title: 'Health Care',
+        icon: 'Hospital',
+        items: ['Health Care', 'Pharmacy'],
+      },
+      {
+        title: 'Spiritual',
+        icon: 'Landmark',
+        items: ['Vinayagar Temple'],
+      },
+    ],
+  },
+  {
+    id: 'infrastructure',
+    label: 'Safety & Infrastructure',
+    title: 'Safety & Infrastructure',
+    intro: 'Secure, well-lit streets with modern utilities.',
+    groups: [
+      {
+        title: 'Safety & Security',
+        icon: 'ShieldCheck',
+        items: ['24×7 Security & Access', 'Surveillance CCTV Cameras', 'Overall Compound Wall'],
+      },
+      {
+        title: 'Infrastructure',
+        icon: 'Route',
+        items: ['Underground Electricity', 'Sewage Treatment Plant (STP)', 'Street Lights', 'Concrete Paver Block Roads'],
+      },
+      {
+        title: 'Green Spaces',
+        icon: 'Trees',
+        items: ['Avenue Trees'],
       },
     ],
   },

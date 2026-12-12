@@ -24,11 +24,7 @@ const quality = [
 ]
 
 export default function About() {
-  usePageMeta({
-    title: 'About Us',
-    description:
-      'CIT Property Developer develops thoughtfully designed residential and commercial spaces that combine quality, functionality and modern architectural design.',
-  })
+  usePageMeta()
 
   return (
     <>

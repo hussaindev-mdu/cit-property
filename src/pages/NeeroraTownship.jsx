@@ -27,12 +27,7 @@ import { amenityCategories } from '../data/amenities'
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
 export default function NeeroraTownship() {
-  usePageMeta({
-    title: 'Neerora Township, Guduvancherry — Premium Villa Community',
-    description:
-      'Neerora Township by CIT Property Developer: a premium villa community at Guduvancherry with Classic Villa, Model IV and Premium Villa floor plans, amenities and specifications.',
-    image: images.villaRowDay,
-  })
+  usePageMeta()
 
   // Deep links such as ?section=amenities jump to that part of the page
   // (runs after the layout's scroll-to-top).
@@ -112,7 +107,7 @@ export default function NeeroraTownship() {
               <div className="glass-float rounded-3xl p-5">
                 <p className="text-[0.66rem] font-bold uppercase tracking-[0.2em] text-gold">At a glance</p>
                 <ul className="mt-3 space-y-1.5 text-sm text-navy">
-                  <li>3 villa types</li>
+                  <li>{neerora.villas.length} villa types</li>
                   <li>{amenityCount} listed amenities</li>
                   <li>Club House & community spaces</li>
                 </ul>
@@ -131,7 +126,7 @@ export default function NeeroraTownship() {
               {[
                 ['Project', 'Neerora Township'],
                 ['Developer', 'CIT Property Developer'],
-                ['Location', 'Guduvancherry, Tamil Nadu'],
+                ['Location', 'Kannivakkam, Guduvancherry'],
                 ['Project Type', 'Premium Villa Community'],
               ].map(([k, v]) => (
                 <div key={k} className="border-b border-r border-navy/[0.07] bg-white p-4 sm:p-6">
@@ -314,7 +309,7 @@ export default function NeeroraTownship() {
                 The complete brochure — villa collection, floor plans, amenities, specifications, keyplan and location highlights — in one PDF.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
-                {['3 villa types', 'Floor plans', 'Amenities', 'Specifications', 'Keyplan'].map((t) => (
+                {[`${neerora.villas.length} villa types`, 'Floor plans', 'Amenities', 'Specifications', 'Keyplan'].map((t) => (
                   <li key={t} className="glass-dark rounded-full px-3.5 py-1.5 text-xs font-semibold text-white/85">{t}</li>
                 ))}
               </ul>
@@ -328,7 +323,7 @@ export default function NeeroraTownship() {
             <div className="relative hidden items-center justify-center p-10 md:col-span-5 md:flex">
               <motion.img
                 src={brochureCover}
-                alt="Cover of the Neerora Township brochure"
+                alt="Cover of the Neerora Township brochure: Premium 2, 3 & 4 BHK villas at Guduvancherry"
                 width="1226"
                 height="1226"
                 loading="lazy"

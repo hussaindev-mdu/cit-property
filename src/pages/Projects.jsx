@@ -11,10 +11,7 @@ import SlideshowSection from '../sections/SlideshowSection'
 import { images, slideshows, projects } from '../data/projects'
 
 export default function Projects() {
-  usePageMeta({
-    title: 'Projects',
-    description: 'Explore projects by CIT Property Developer, including Neerora Township — a premium villa community at Guduvancherry.',
-  })
+  usePageMeta()
   const [featured, ...rest] = projects
 
   return (

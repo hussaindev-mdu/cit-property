@@ -44,7 +44,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease, delay: 0.2 }}
             >
-              Residential · Commercial
+              Independent Villas in Guduvancherry
             </motion.p>
             <h1 className="mt-5 font-serif text-[2.9rem] leading-[1.02] tracking-[-0.02em] text-white sm:text-7xl lg:text-[5.6rem]">
               <motion.span className="block" {...lineAnim(0)}>

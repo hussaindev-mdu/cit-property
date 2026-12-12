@@ -15,7 +15,7 @@ export const siteConfig = {
 
   // Public URL once deployed, e.g. 'https://<user>.github.io/cit-property/'
   // Used only for canonical / Open Graph URLs. Optional.
-  siteUrl: '',
+  siteUrl: 'https://neeroratownship.com/',
 
   contact: {
     // Display format, e.g. '+91 98765 43210'
@@ -27,8 +27,26 @@ export const siteConfig = {
     // Pre-filled message for the floating WhatsApp button
     whatsappMessage: 'Hi, I am interested in this villa, could you please share more details?',
     email: '',
-    // Multi-line office address — one array item per line
-    address: [],
+    // Offices, one array item per address line. The first is the main
+    // office (used for the business details Google reads).
+    offices: [
+      {
+        label: 'Corporate Office',
+        lines: ['CIT Temple Tower', '12/6 First Street, 2nd Floor', 'Achuthan Nagar, Ekkathutangal', 'Chennai 600032'],
+        street: '12/6 First Street, 2nd Floor, Achuthan Nagar, Ekkathutangal',
+        city: 'Chennai',
+        postalCode: '600032',
+      },
+      {
+        label: 'Site Office · Neerora Township',
+        lines: ['1, Dargas Nagar, Kannivakkam', 'Near Sri Ma CBSE School', 'Guduvancherry 603202'],
+        street: '1, Dargas Nagar, Kannivakkam, Near Sri Ma CBSE School',
+        city: 'Guduvancherry',
+        postalCode: '603202',
+      },
+    ],
+    // Google Business Profile ("CIT Property Developer - CIT Group of Companies")
+    googleProfile: 'https://www.google.com/search?kgmid=/g/11v5fcs2ss',
     // e.g. 'Mon – Sat, 9:30 AM – 6:30 PM'
     hours: '',
   },
@@ -61,15 +79,14 @@ export const siteConfig = {
   brochure: {
     file: 'brochure/neerora-township-brochure.pdf', // served from /public
     downloadName: 'Neerora-Township-Brochure-CIT-Property-Developer.pdf',
-    sizeLabel: 'PDF · 8 MB · 17 pages',
+    sizeLabel: 'PDF · 6 MB · 20 pages',
   },
 
   map: {
-    // Locality-level embed for Guduvancherry. Replace with the exact project
-    // pin from Google Maps (Share → Embed a map → copy the src URL).
-    embedUrl: 'https://www.google.com/maps?q=Guduvancherry,+Tamil+Nadu&output=embed',
-    // Opens in Google Maps. Replace with the exact project location link.
-    linkUrl: 'https://www.google.com/maps/search/?api=1&query=Guduvancherry%2C+Tamil+Nadu',
+    // Site office address from the brochure. For an exact pin, replace with
+    // Google Maps → Share → Embed a map → copy the src URL.
+    embedUrl: 'https://www.google.com/maps?q=Dargas+Nagar,+Kannivakkam,+Guduvancherry+603202&output=embed',
+    linkUrl: 'https://www.google.com/maps/search/?api=1&query=Dargas+Nagar%2C+Kannivakkam%2C+Guduvancherry+603202',
   },
 }
 

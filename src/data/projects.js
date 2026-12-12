@@ -12,9 +12,16 @@ import elevationArched from '../assets/projects/neerora/gallery/villa-elevation-
 import elevationColumns from '../assets/projects/neerora/gallery/villa-elevation-columns.webp'
 import streetscape from '../assets/projects/neerora/gallery/villa-streetscape.webp'
 import clubHouse from '../assets/projects/neerora/amenities/club-house.webp'
-import planClassic from '../assets/projects/neerora/floor-plans/classic-villa.webp'
-import planModelIV from '../assets/projects/neerora/floor-plans/model-iv.webp'
+import planUltra from '../assets/projects/neerora/floor-plans/ultra-luxury-villa.webp'
+import planSignature from '../assets/projects/neerora/floor-plans/signature-villa.webp'
 import planPremium from '../assets/projects/neerora/floor-plans/premium-villa.webp'
+import planClassic from '../assets/projects/neerora/floor-plans/classic-villa.webp'
+import elUltra from '../assets/projects/neerora/gallery/ultra-luxury-villa.webp'
+import elSignature from '../assets/projects/neerora/gallery/signature-villa-row.webp'
+import elSignatureColumns from '../assets/projects/neerora/gallery/signature-villa-columns.webp'
+import elPremium from '../assets/projects/neerora/gallery/premium-villa.webp'
+import elClassic from '../assets/projects/neerora/gallery/classic-villa.webp'
+import elPalace from '../assets/projects/neerora/gallery/special-palace.webp'
 import keyplan from '../assets/projects/neerora/keyplan.webp'
 import villaRowHd from '../assets/projects/neerora/gallery/villa-row-hd.webp'
 import villaFamilyHd from '../assets/projects/neerora/gallery/villa-family-hd.webp'
@@ -54,6 +61,12 @@ export const images = {
 }
 
 const neeroraGallery = [
+  { src: elUltra, alt: 'Ultra Luxury Villa elevation with columns, arched stained-glass window and wrought-iron balconies', category: 'Elevations', w: 1400, h: 1400 },
+  { src: elSignature, alt: 'Signature Villa row with Corinthian columns and black wrought-iron balconies', category: 'Elevations', w: 1400, h: 1400 },
+  { src: elPremium, alt: 'Premium Villa elevation with a columned porch, arched window and paved driveway', category: 'Elevations', w: 1400, h: 1400 },
+  { src: elClassic, alt: 'Classic Villa elevation with a glass-railed balcony, stone-clad wall and car porch', category: 'Elevations', w: 1400, h: 1400 },
+  { src: elPalace, alt: 'Special Palace, a three-storey classical mansion with a central arched entrance and balustrades', category: 'Elevations', w: 1400, h: 1400 },
+  { src: elSignatureColumns, alt: 'Signature Villa facades with paired columns and lit balconies', category: 'Elevations', w: 1400, h: 1400 },
   { src: aerialSunset, alt: 'Aerial view of Neerora Township at sunset, between two lakes beside the main road', category: 'Community', w: 1220, h: 676 },
   { src: villaRowHd, alt: 'Row of three Neerora Township villas with classical cream facades and arched windows', category: 'Elevations', w: 2077, h: 1400 },
   { src: elevationArched, alt: 'Villa elevation with arched windows, balconies and a carved double main door', category: 'Elevations', w: 512, h: 740 },
@@ -66,71 +79,78 @@ const neeroraGallery = [
   { src: streetscape, alt: 'Streetscape of continuous villa facades along a wide internal road', category: 'Community', w: 675, h: 373 },
   { src: clubHouse, alt: 'The Neerora Township Club House with a brick facade and planters', category: 'Community', w: 1260, h: 738 },
   { src: villaRowDay, alt: 'Villa row in daylight with landscaped frontage', category: 'Community', w: 1076, h: 717 },
-  { src: planClassic, alt: 'Classic Villa floor plans — Type 1 and Type 2, ground, first and second floors', category: 'Floor Plans', w: 1300, h: 1010 },
-  { src: planModelIV, alt: 'Model IV floor plan — Type 2, ground, first, second, terrace and head-room plans', category: 'Floor Plans', w: 1300, h: 1010 },
-  { src: planPremium, alt: 'Premium Villa floor plan — Type 2, ground, first and second floors', category: 'Floor Plans', w: 1300, h: 1010 },
-  { src: keyplan, alt: 'Neerora Township keyplan showing GST Road, OMR and nearby landmarks (not to scale)', category: 'Floor Plans', w: 1300, h: 1015 },
+  { src: planUltra, alt: 'Ultra Luxury Villa floor plans, Type 1 and Type 2: ground, first and second floors. 3 BHK, 2025 sq.ft, east facing', category: 'Floor Plans', w: 1400, h: 1400 },
+  { src: planSignature, alt: 'Signature Villa floor plan, Type 1: ground, first and second floors and head room. 3 BHK, 1500 sq.ft, east facing', category: 'Floor Plans', w: 1400, h: 1400 },
+  { src: planPremium, alt: 'Premium Villa floor plan, Type 1: ground and first floors. 2 BHK, 1200 sq.ft, east facing', category: 'Floor Plans', w: 1400, h: 1400 },
+  { src: planClassic, alt: 'Classic Villa floor plan, Type 1, with staircase to the head room. 2 BHK, 654 sq.ft, east facing', category: 'Floor Plans', w: 1400, h: 1400 },
+  { src: keyplan, alt: 'Neerora Township keyplan showing GST Road, OMR, Kilambakkam and nearby landmarks (not to scale)', category: 'Floor Plans', w: 1400, h: 1400 },
 ]
 
-/** Villa types and data exactly as printed in the brochure tables. */
+/** Villa types and data exactly as printed in the brochure tables (Final Brochure, Dec 2026). */
+const detail = (type, area) => [
+  { label: 'Type', value: type },
+  { label: 'Build Up Area', value: area },
+  { label: 'Facing', value: 'East Facing' },
+]
 const villas = [
   {
-    id: 'classic-villa',
-    name: 'Classic Villa',
+    id: 'ultra-luxury-villa',
+    name: 'Ultra Luxury Villa',
     planLabel: 'Floor Plans — Type 1 & Type 2',
-    plan: planClassic,
-    planSize: { w: 1300, h: 1010 },
+    plan: planUltra,
+    planSize: { w: 1400, h: 1400 },
+    elevation: elUltra,
     levels: ['Ground Floor', 'First Floor', 'Second Floor'],
-    details: [
-      { label: 'Type', value: '2 BHK' },
-      { label: 'Build Up Area', value: '1400 Sq.Ft' },
-      { label: 'Facing', value: 'East Facing' },
-      { label: 'Lift', value: 'Ok' },
-    ],
+    details: detail('3 BHK', '2025 Sq.Ft'),
   },
   {
-    id: 'model-iv',
-    name: 'Model IV',
-    planLabel: 'Floor Plan — Type 2',
-    plan: planModelIV,
-    planSize: { w: 1300, h: 1010 },
-    levels: ['Ground Floor', 'First Floor', 'Second Floor', 'Terrace Floor', 'Hr Area'],
-    details: [
-      { label: 'Type', value: '3BHK' },
-      { label: 'Buildup Area', value: '2600 Sq.ft' },
-      { label: 'Facing', value: 'East' },
-      { label: 'Lift', value: 'Yes. Roof top pool & Garden Background' },
-    ],
+    id: 'signature-villa',
+    name: 'Signature Villa',
+    planLabel: 'Floor Plan — Type 1',
+    plan: planSignature,
+    planSize: { w: 1400, h: 1400 },
+    elevation: elSignature,
+    levels: ['Ground Floor', 'First Floor', 'Second Floor', 'Head Room'],
+    details: detail('3 BHK', '1500 Sq.Ft'),
   },
   {
     id: 'premium-villa',
     name: 'Premium Villa',
-    planLabel: 'Floor Plan — Type 2',
+    planLabel: 'Floor Plan — Type 1',
     plan: planPremium,
-    planSize: { w: 1300, h: 1010 },
-    levels: ['Ground Floor', 'First Floor', 'Second Floor'],
-    details: [
-      { label: 'Type', value: '4 BHK' },
-      { label: 'Build Up Area', value: '1400 Sq.Ft' },
-      { label: 'Facing', value: 'East Facing' },
-      { label: 'Lift', value: 'OK' },
-    ],
+    planSize: { w: 1400, h: 1400 },
+    elevation: elPremium,
+    levels: ['Ground Floor', 'First Floor'],
+    details: detail('2 BHK', '1200 Sq.Ft'),
+  },
+  {
+    id: 'classic-villa',
+    name: 'Classic Villa',
+    planLabel: 'Floor Plan — Type 1',
+    plan: planClassic,
+    planSize: { w: 1400, h: 1400 },
+    elevation: elClassic,
+    levels: ['Floor Plan', 'Head Room'],
+    details: detail('2 BHK', '654 Sq.Ft'),
   },
 ]
 
 /** Specifications — listed in the brochure under "Classic Villa". */
 const specifications = [
-  { key: 'structure', title: 'Structure', text: 'RCC frame structure with 9" AAC external walls and 4-1/2" AAC partition wall.' },
+  { key: 'structure', title: 'Structure', text: 'RCC frame structure with 9" brick external walls and 4-1/2" brick partition walls.' },
   { key: 'design', title: 'Design', text: 'Architect design as per Vasthu.' },
   { key: 'plastering', title: 'Plastering', text: 'Ceiling, inner and outer walls plastered in cement with a neat finish.' },
-  { key: 'flooring', title: 'Flooring', text: '2\' × 4\' vitrified tiles in all rooms with 4" skirting.' },
+  { key: 'flooring', title: 'Flooring', text: '2\' × 2\' vitrified tiles in all rooms with 4" skirting.' },
   { key: 'main-door', title: 'Main Door', text: 'Quality teak wood frame with panelled door, varnish finish and brass fittings.' },
   { key: 'other-doors', title: 'Other Doors', text: 'Quality country wood frame with flush door, enamel paint and powder-coated fittings.' },
-  { key: 'windows', title: 'Windows', text: 'Premium frame with glazed shutters, openable windows with M.S. grills.' },
-  { key: 'kitchen', title: 'Kitchen', text: '20mm black granite counter with sink and drain board will be provided.' },
+  { key: 'windows', title: 'Windows', text: 'UPVC frame with glazed shutters, openable windows with M.S. grills.' },
+  { key: 'plumbing', title: 'Plumbing', text: 'Concealed CPVC pipelines in bathrooms; PVC pipes for rain water and sanitary waste.' },
+  { key: 'sanitary', title: 'Sanitary', text: 'Line and underground drainage. Bathrooms with bore well water.' },
+  { key: 'kitchen', title: 'Kitchen', text: '20mm black granite counter with stainless steel sink and drain board.' },
+  { key: 'toilet', title: 'Toilet', text: 'EWC / IWC white sanitary ware (Parryware or equivalent).' },
   { key: 'painting', title: 'Painting', text: 'Grills: zinc chromate non-corrosive primer with enamel paint.' },
-  { key: 'electrical', title: 'Electrical', text: 'Three phase power supply with concealed wiring of ISI switches or equivalent. Earth leak circuit breaker. Electrical points as per architect’s drawing.' },
-  { key: 'finishes', title: 'Finishes', text: 'Internal surface finished with two coats of putty with acrylic emulsion paint. Exterior surface finished with Asian primer emulsion paint.' },
+  { key: 'electrical', title: 'Electrical', text: 'Three phase power supply with concealed wiring and ISI switches or equivalent. Earth leak circuit breaker. Electrical points as per architect’s drawing.' },
+  { key: 'finishes', title: 'Finishes', text: 'Internal surfaces finished with two coats of putty and acrylic emulsion paint. Exterior surfaces finished with ACE acrylic emulsion paint.' },
   { key: 'staircase', title: 'Staircase', text: 'Railing: glass with SS work.' },
   { key: 'pest-control', title: 'Pest Control', text: 'Pre-construction anti-termite treatment.' },
 ]
@@ -159,7 +179,7 @@ export const projects = [
       'Neerora Township is a thoughtfully planned villa community at Guduvancherry, combining contemporary architecture, generous spaces and a peaceful neighbourhood environment.',
     cover: villaRowFront,
     coverAlt: 'Neerora Township villas with classical cream facades at Guduvancherry',
-    highlights: ['Classic Villa', 'Model IV', 'Premium Villa'],
+    highlights: ['Ultra Luxury Villa', 'Signature Villa', 'Premium Villa', 'Classic Villa'],
     villas,
     features,
     specifications,

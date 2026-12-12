@@ -28,7 +28,7 @@ export default function VillaCollectionSection() {
             <SectionHeading
               eyebrow="The Villa Collection"
               title="A Home to Call Your Own"
-              description="Distinctive elevations, thoughtful details and welcoming spaces. Explore the three villa types at Neerora Township."
+              description={`Distinctive elevations, thoughtful details and welcoming spaces. Explore the ${villas.length} villa types at Neerora Township.`}
             />
           </div>
           <div className="grid grid-cols-2 gap-3 lg:col-span-6">
@@ -93,6 +93,16 @@ export default function VillaCollectionSection() {
 
               <div className="flex flex-col gap-4 lg:col-span-4">
                 <div className="rounded-[32px] bg-navy p-7 text-white">
+                  {villa.elevation && (
+                    <img
+                      src={villa.elevation}
+                      alt={`${villa.name} elevation`}
+                      width="1400"
+                      height="1400"
+                      loading="lazy"
+                      className="mb-6 aspect-[4/3] w-full rounded-[20px] object-cover object-top"
+                    />
+                  )}
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold-light">{villa.planLabel}</p>
                   <h3 className="mt-2 font-serif text-4xl">{villa.name}</h3>
                   <dl className="mt-6 divide-y divide-white/10">

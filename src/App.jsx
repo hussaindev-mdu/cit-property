@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import MainLayout from './layouts/MainLayout'
 import { BrochureProvider } from './context/BrochureContext'
@@ -19,11 +19,12 @@ function PageFallback() {
 
 const page = (el) => <Suspense fallback={<PageFallback />}>{el}</Suspense>
 
-// HashRouter keeps deep links working on GitHub Pages without server rewrites.
+// Real URLs (/about, not /#/about) so search engines index every page.
+// scripts/build-seo.mjs writes an HTML file per route for GitHub Pages.
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <HashRouter>
+      <BrowserRouter>
         <BrochureProvider>
         <Routes>
           <Route element={<MainLayout />}>
@@ -39,7 +40,7 @@ export default function App() {
           </Route>
         </Routes>
         </BrochureProvider>
-      </HashRouter>
+      </BrowserRouter>
     </MotionConfig>
   )
 }

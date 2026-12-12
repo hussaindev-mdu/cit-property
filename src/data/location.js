@@ -6,7 +6,7 @@ export const localities = [
   { name: 'Guduvancherry Bus Terminus (GST)', time: '15 min', icon: 'Bus' },
   { name: 'Guduvancherry Railway Station', time: '20 min', icon: 'Train' },
   { name: 'Kilambakkam Bus Terminus / Metro', time: '25 min', icon: 'TramFront' },
-  { name: 'Station Vandalur', time: '30 min', icon: 'Train' },
+  { name: 'Vandalur', time: '30 min', icon: 'Train' },
 ]
 
 export const nearby = [

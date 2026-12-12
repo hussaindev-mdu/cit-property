@@ -12,11 +12,7 @@ import { localities, locationBenefits, nearby, whyGuduvancherry } from '../data/
 import { siteConfig } from '../data/siteConfig'
 
 export default function Location() {
-  usePageMeta({
-    title: 'Location — Guduvancherry',
-    description:
-      'Neerora Township at Guduvancherry: minutes from Guduvancherry bus terminus and railway station, Kilambakkam and Vandalur, with schools, hospitals, colleges and IT companies nearby.',
-  })
+  usePageMeta()
 
   return (
     <>
@@ -72,7 +68,7 @@ export default function Location() {
             <Reveal delay={0.1} className="relative min-h-[360px] overflow-hidden rounded-[32px] border border-navy/[0.06] bg-white">
               {siteConfig.map.embedUrl ? (
                 <iframe
-                  title="Map of Guduvancherry, Tamil Nadu"
+                  title="Map of the Neerora Township site office, Kannivakkam, Guduvancherry"
                   src={siteConfig.map.embedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

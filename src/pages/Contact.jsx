@@ -102,10 +102,7 @@ const inputCls = (err) =>
   }`
 
 export default function Contact() {
-  usePageMeta({
-    title: 'Contact Us',
-    description: 'Get in touch with CIT Property Developer to explore Neerora Township and our residential and commercial developments.',
-  })
+  usePageMeta()
 
   const [params] = useSearchParams()
   const presetInterest = enquiryOptions.includes(params.get('interest')) ? params.get('interest') : ''
@@ -130,7 +127,7 @@ export default function Contact() {
     tel && { key: 'tel', icon: Phone, label: 'Call Us', value: contact.phone, note: 'Speak to our team', href: tel },
     contact.email && { key: 'mail', icon: Mail, label: 'Email', value: contact.email, note: 'Write to us', href: `mailto:${contact.email}` },
     { key: 'bro', icon: Download, label: 'Project Brochure', value: 'Neerora Township', note: 'Download the PDF', onClick: openBrochure },
-    { key: 'map', icon: Navigation, label: 'Visit the Site', value: 'Guduvancherry, Tamil Nadu', note: 'Open in Google Maps', href: siteConfig.map.linkUrl },
+    { key: 'map', icon: Navigation, label: 'Visit the Site', value: 'Kannivakkam, Guduvancherry', note: 'Open in Google Maps', href: siteConfig.map.linkUrl },
   ].filter(Boolean)
 
   const set = (k) => (e) => {
@@ -399,22 +396,25 @@ export default function Contact() {
               </div>
             </Reveal>
 
-            {(contact.address.length > 0 || contact.hours) && (
-              <Reveal delay={0.2} className="rounded-[28px] border border-navy/[0.07] bg-white p-7">
-                <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">Office</h3>
-                {contact.address.length > 0 && (
-                  <address className="mt-3 flex gap-3 not-italic leading-relaxed text-ink/85">
-                    <MapPin className="mt-1 size-4 shrink-0 text-royal" aria-hidden="true" />
-                    <span>{contact.address.map((l) => <span key={l} className="block">{l}</span>)}</span>
-                  </address>
-                )}
-                {contact.hours && (
+            {contact.offices.map((o, i) => (
+              <Reveal key={o.label} delay={0.2 + i * 0.05} className="rounded-[28px] border border-navy/[0.07] bg-white p-7">
+                <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">{o.label}</h3>
+                <address className="mt-3 flex gap-3 not-italic leading-relaxed text-ink/85">
+                  <MapPin className="mt-1 size-4 shrink-0 text-royal" aria-hidden="true" />
+                  <span>{o.lines.map((l) => <span key={l} className="block">{l}</span>)}</span>
+                </address>
+                {i === 0 && contact.hours && (
                   <p className="mt-3 flex items-center gap-3 text-ink/85">
                     <Clock className="size-4 text-royal" aria-hidden="true" /> {contact.hours}
                   </p>
                 )}
+                {i === 0 && contact.googleProfile && (
+                  <a href={contact.googleProfile} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-royal hover:text-navy">
+                    View on Google <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                )}
               </Reveal>
-            )}
+            ))}
           </div>
         </div>
       </section>
@@ -425,7 +425,7 @@ export default function Contact() {
           <div className="h-[420px] sm:h-[520px]">
             {siteConfig.map.embedUrl && (
               <iframe
-                title="Map of Guduvancherry, Tamil Nadu"
+                title="Map of the Neerora Township site office, Kannivakkam, Guduvancherry"
                 src={siteConfig.map.embedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

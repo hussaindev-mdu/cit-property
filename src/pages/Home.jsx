@@ -12,11 +12,7 @@ import SlideshowSection from '../sections/SlideshowSection'
 import { slideshows } from '../data/projects'
 
 export default function Home() {
-  usePageMeta({
-    title: '',
-    description:
-      'CIT Property Developer brings thoughtful design, quality construction and modern living together. Discover Neerora Township, a premium villa community at Guduvancherry.',
-  })
+  usePageMeta()
   return (
     <>
       <HeroSection />
