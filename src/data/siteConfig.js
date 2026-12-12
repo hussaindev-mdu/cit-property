@@ -102,6 +102,7 @@ export const navLinks = [
   { label: 'About', to: '/about' },
   { label: 'Projects', to: '/projects' },
   { label: 'Location', to: '/location' },
+  { label: 'Testimonials', to: '/testimonials' },
   { label: 'Contact', to: '/contact' },
 ]
 

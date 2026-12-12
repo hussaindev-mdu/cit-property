@@ -25,6 +25,7 @@ const nav = [
   ['/location', 'Location'],
   ['/projects', 'Projects'],
   ['/about', 'About'],
+  ['/testimonials', 'Client Testimonials'],
   ['/contact', 'Contact'],
 ]
 

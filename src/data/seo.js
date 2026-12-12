@@ -92,6 +92,17 @@ export const pages = {
     crumb: 'About',
     priority: '0.6',
   },
+  '/testimonials': {
+    title: 'Client Testimonials | CIT Property Developer Key Handovers',
+    description:
+      'Families receiving the keys to their new homes from CIT Property Developer. See photos from our Grand Key Handover ceremonies, then book your site visit.',
+    h1: 'Client Testimonials: Happy Homeowners, Keys in Hand',
+    summary: [
+      'Photos from CIT Property Developer’s Grand Key Handover ceremonies, where families receive the keys to their new homes in person, with traditional gifts.',
+    ],
+    crumb: 'Client Testimonials',
+    priority: '0.6',
+  },
   '/contact': {
     title: 'Contact CIT Property Developer | Book a Site Visit',
     description: `Enquire about villas at Neerora Township, Guduvancherry, or book a site visit with CIT Property Developer.${phone ? ` Call ${phone}` : ''} or message us on WhatsApp.`,

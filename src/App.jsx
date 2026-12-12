@@ -11,6 +11,7 @@ const Projects = lazy(() => import('./pages/Projects'))
 const NeeroraTownship = lazy(() => import('./pages/NeeroraTownship'))
 const Location = lazy(() => import('./pages/Location'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Testimonials = lazy(() => import('./pages/Testimonials'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function PageFallback() {
@@ -35,6 +36,7 @@ export default function App() {
             {/* Amenities now live on the project page; keep old links working */}
             <Route path="amenities" element={<Navigate to="/projects/neerora-township?section=amenities" replace />} />
             <Route path="location" element={page(<Location />)} />
+            <Route path="testimonials" element={page(<Testimonials />)} />
             <Route path="contact" element={page(<Contact />)} />
             <Route path="*" element={page(<NotFound />)} />
           </Route>
