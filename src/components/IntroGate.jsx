@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { FullLogo, NeeroraLogo } from './Logo'
@@ -10,16 +10,21 @@ import { NO_MOTION } from '../lib/motionPrefs'
  * once per browser session.
  */
 export default function IntroGate({ onEnter }) {
-  const btnRef = useRef(null)
 
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    btnRef.current?.focus({ preventScroll: true })
+    // No auto-focus: it made browsers draw the focus ring on load.
+    // Enter still opens the site straight away for keyboard users.
+    const onKey = (e) => {
+      if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) onEnter()
+    }
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
     }
-  }, [])
+  }, [onEnter])
 
   const fade = (delay) => ({
     initial: NO_MOTION ? false : { opacity: 0, y: 14 },
@@ -62,13 +67,14 @@ export default function IntroGate({ onEnter }) {
 
         <motion.div {...fade(0.5)} className="mt-8">
           <button
-            ref={btnRef}
             type="button"
             onClick={onEnter}
-            className="group inline-flex h-14 items-center gap-2 rounded-full bg-navy px-8 text-base font-semibold text-white shadow-[0_14px_34px_-12px_rgba(7,26,61,0.6)] transition hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal"
+            className="group inline-flex h-14 items-center gap-4 rounded-full bg-gradient-to-b from-gold-light to-gold py-1.5 pl-8 pr-1.5 text-base font-semibold tracking-wide text-navy-deep shadow-[0_16px_36px_-14px_rgba(217,163,33,0.85),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             Step Inside
-            <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <span className="grid size-11 place-items-center rounded-full bg-navy-deep text-gold-light transition-transform duration-300 group-hover:translate-x-0.5">
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </span>
           </button>
         </motion.div>
 
