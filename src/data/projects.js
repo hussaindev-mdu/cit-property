@@ -27,6 +27,10 @@ import slColumns from '../assets/projects/neerora/slides/villa-columns.webp'
 import slModern from '../assets/projects/neerora/slides/villa-modern.webp'
 import slPool from '../assets/projects/neerora/slides/villa-pool.webp'
 import slClub from '../assets/projects/neerora/slides/club-house.webp'
+import slAerial from '../assets/projects/neerora/slides/aerial-sunset.webp'
+import aerialSunset from '../assets/projects/neerora/aerial-sunset.webp'
+import aerialNight from '../assets/projects/neerora/aerial-night.webp'
+import amenitiesCollage from '../assets/projects/neerora/amenities/amenities-collage.webp'
 
 export const images = {
   villaRowFront,
@@ -44,9 +48,13 @@ export const images = {
   villaFamilyHd,
   villaColumnsHd,
   villaModernHd,
+  aerialSunset,
+  aerialNight,
+  amenitiesCollage,
 }
 
 const neeroraGallery = [
+  { src: aerialSunset, alt: 'Aerial view of Neerora Township at sunset, between two lakes beside the main road', category: 'Community', w: 1220, h: 676 },
   { src: villaRowHd, alt: 'Row of three Neerora Township villas with classical cream facades and arched windows', category: 'Elevations', w: 2077, h: 1400 },
   { src: elevationArched, alt: 'Villa elevation with arched windows, balconies and a carved double main door', category: 'Elevations', w: 512, h: 740 },
   { src: villaColumnsHd, alt: 'Villa elevation with tall columns, warm lighting and wrought-iron balconies', category: 'Elevations', w: 770, h: 1400 },
@@ -169,13 +177,14 @@ const slide = {
   columns: { src: slColumns, full: villaColumnsHd, title: 'Columned Elevation', alt: 'Villa elevation with tall columns, warm lighting and ornamental balconies', w: 1600, h: 800 },
   modern: { src: slModern, full: villaModernHd, title: 'Contemporary Villa', alt: 'Contemporary villa with a glass-railed balcony, stone-clad feature wall and car porch', w: 1600, h: 800 },
   pool: { src: slPool, full: heroVillaPool, title: 'Contemporary Living', alt: 'Contemporary villa with glass facades and an infinity pool at sunset', w: 1142, h: 571 },
+  aerial: { src: slAerial, full: aerialSunset, title: 'Neerora Township from Above', alt: 'Aerial view of Neerora Township at sunset, between two lakes beside the main road', w: 1220, h: 610 },
   club: { src: slClub, full: clubHouse, title: 'The Neerora Township Club House', alt: 'The Neerora Township Club House', w: 1260, h: 630 },
 }
 
 export const slideshows = {
-  home: [slide.row, slide.family, slide.columns, slide.pool, slide.modern, slide.club],
-  about: [slide.columns, slide.row, slide.modern, slide.club, slide.family, slide.pool],
-  project: [slide.row, slide.modern, slide.family, slide.club, slide.columns, slide.pool],
+  home: [slide.aerial, slide.row, slide.family, slide.columns, slide.pool, slide.modern, slide.club],
+  about: [slide.columns, slide.aerial, slide.row, slide.modern, slide.club, slide.family, slide.pool],
+  project: [slide.aerial, slide.row, slide.modern, slide.family, slide.club, slide.columns, slide.pool],
 }
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)

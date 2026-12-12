@@ -23,12 +23,12 @@ export default function FeaturedProjectSection() {
 
         <div className="relative mt-12 lg:mt-16">
           <RevealImage
-            src={images.villaRowClassic}
-            alt="Neerora Township villa block with symmetrical classical facades"
-            width={1076}
-            height={717}
+            src={images.aerialNight}
+            alt="Aerial view of Neerora Township at dusk, with lit villa rows, the club house and sports court"
+            width={1220}
+            height={400}
             className="aspect-[4/3] rounded-[32px] sm:aspect-[16/9] lg:aspect-[21/9]"
-            imgClassName="object-[50%_45%]"
+            imgClassName="object-[60%_50%]"
           />
           <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
             <GlassBadge icon={MapPin} tone="light" className="!bg-white/70 !py-2 !text-sm">

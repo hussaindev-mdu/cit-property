@@ -1,5 +1,6 @@
 import usePageMeta from '../hooks/usePageMeta'
 import HeroSection from '../sections/HeroSection'
+import CampaignMarqueeSection from '../sections/CampaignMarqueeSection'
 import AboutSection from '../sections/AboutSection'
 import FeaturedProjectSection from '../sections/FeaturedProjectSection'
 import WhyChooseUsSection from '../sections/WhyChooseUsSection'
@@ -19,6 +20,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <CampaignMarqueeSection />
       <SlideshowSection
         eyebrow="Neerora Township"
         title="A Glimpse of the Villas"

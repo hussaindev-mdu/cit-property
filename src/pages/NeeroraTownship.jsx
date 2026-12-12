@@ -54,8 +54,8 @@ export default function NeeroraTownship() {
         eyebrow="Neerora Township · Guduvancherry"
         title={['Your New Chapter', 'Begins Here.']}
         subtitle="A premium villa community at Guduvancherry designed for contemporary living, comfort and convenience."
-        image={images.villaRowDay}
-        imageAlt="Neerora Township villa row with classical facades and landscaped frontage"
+        image={images.aerialSunset}
+        imageAlt="Aerial view of Neerora Township at sunset, set between two lakes beside the main road"
         aside={
           <>
             <GlassInfoCard icon={Home} eyebrow="Project Type" title="Premium Villa Community" />
@@ -268,6 +268,17 @@ export default function NeeroraTownship() {
             description="Outdoor, indoor and lifestyle facilities at Neerora Township."
             className="mb-12"
           />
+          <Reveal className="mb-12">
+            <img
+              src={images.amenitiesCollage}
+              alt="25+ world class amenities at Neerora Township: gym, lawns, pickleball and tennis courts, children's play area, meditation deck, gardens and cricket nets"
+              width="1220"
+              height="687"
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-[32px] shadow-[0_40px_90px_-40px_rgba(7,26,61,0.45)]"
+            />
+          </Reveal>
           <AmenitiesTabs />
         </div>
       </section>

@@ -19,7 +19,7 @@ export const siteConfig = {
 
   contact: {
     // Display format, e.g. '+91 98765 43210'
-    phone: '',
+    phone: '+91 96003 27070',
     // Digits only with country code, e.g. '919876543210'
     whatsapp: '916384500501',
     // How the WhatsApp number is shown on the page
@@ -49,7 +49,7 @@ export const siteConfig = {
    * online enquiries are not yet available — nothing is silently dropped.
    */
   form: {
-    endpoint: '',
+    endpoint: 'https://formspree.io/f/xoeweryj',
     // Extra fields some services require, e.g. { access_key: '...' } for Web3Forms
     extraFields: {},
   },
